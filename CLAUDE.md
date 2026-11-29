@@ -91,6 +91,18 @@ Everything below was explored at some point but is **not** part of the live pipe
 - `scripts_demos/`, `scripts_tests/` — leftovers from an earlier `here()`-path-conversion effort.
 - `WHAT_EACH_FILE_DOES.md`, `r_code_reorganization_notes.md`, `correlation-bounds-readme.md` — superseded planning/orientation docs from earlier reorganizations.
 
+### Manuscripts, notes, and historical material
+
+- `paper/` — manuscript sources, intentionally retained versioned drafts and build artifacts, render helpers, and `elastic_bounds_lit_review.docx` / `elastic_bounds_lit_review.pdf`.
+- `Notes/` — working research notes, meeting memos, supporting checks, and their useful PDF/DOCX outputs. `distribution_families_and_asymmetry.md` is the research note formerly named `ClaudeMD.md`, not an agent instructions file.
+- `Meetings/` — local, gitignored meeting transcripts.
+- `old_papers/` — separate or historical papers and reference-only archives, not live analysis code.
+  - `legacy_unique/` — unique files retained from the removed `ElasticBoundsPearson_s_r_GH/` nested copy, with their original relative paths. Includes historical code variants, bibliography snapshots, and rendered documents; do not treat these as current implementations.
+  - `notes_render_archive/` — older consolidated-analysis HTML, its supporting `_files/` assets, and generated LaTeX moved out of `Notes/`. Keep the HTML and assets together so relative links work. Sources and the PDF remain in `Notes/`; disposable `.aux`, `.log`, and `.toc` files were removed.
+- The nested `old_papers/ElasticBoundsPearson_s_r_GH/` copy was pruned after byte-for-byte duplicate checks; unique non-metadata material was preserved in `legacy_unique/`.
+- Empty legacy directories `R/analysis/`, `R/examples/`, `docs/`, `scripts/`, and `test_files/` were removed. The live pipeline remains directly under `R/`, not in those former locations.
+- The duplicate `R/02c_mc_sampling_polytope_margin_fixed.R` was removed; use `R/02c_mc_sampling_margin_fixed_polytope.R`.
+
 ### Output (`output/`)
 - `output/data/*.rds` — computed bounds data frames (BES + Monte Carlo)
 - `output/figures/*.pdf` — all manuscript figures, numbered to match the section/script that produces them
