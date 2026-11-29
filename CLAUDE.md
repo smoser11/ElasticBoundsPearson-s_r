@@ -68,6 +68,15 @@ Note: prose in the "Reads" / "Writes" columns omits the implicit project-root wo
 | `02b_mc_sampling_crosstab_given_r.R` | Builds on 02a: samples J×K tables conditioned on a target Pearson's r via simulated annealing + Metropolis swap moves |
 | `02c_mc_sampling_margin_fixed_polytope.R` | Margin-fixed (not just N-fixed) uniform sampling over the feasible polytope, via a 2x2 corner-swap Metropolis chain with a variable-magnitude ("bigger swap step") proposal; provides `percentile_in_polytope()` and a polytope-mean/sd-based `polytope_zscore()` — the "Version B" companion to `07_permutation_zscore.R`'s closed-form `z_raw`. Includes built-in validation against exact enumeration and a real-BES-pairs demo. |
 
+ANES trend re-analysis (needs the ANES Cumulative Data File, which ANES terms do not allow us to redistribute: download it from electionstudies.org into `data/ANES/`, which is gitignored):
+
+| Script | Purpose |
+|---|---|
+| `08_anes_pairs_bounds.R` | Year-by-item-pair correlations for the Baldassarri & Gelman (2008) / Kozlowski & Murphy (2021) ANES items (their recodes, face-to-face sample), with exact r_min/r_max per pair-year. Writes `output/data/anes_pairs_bounds.rds` and `output/data/anes_item_marginals.rds`. |
+| `09_anes_alignment_decomposition.R` | Splits trends in issue alignment and issue partisanship into "bounds moving" vs "position within bounds" (r = r* × r_max). Writes `output/data/anes_alignment_decomposition.rds` and Figures 16-17. |
+
+Kozlowski & Murphy's replication code is included as a git submodule at `replication/reproduce_partisans_ssr` (clone with `--recurse-submodules`). It has no licence, so it is referenced rather than copied.
+
 These implement the "K×J cell-allocation-with-replacement" algorithm for the expanded Monte Carlo design (square + rectangular pairs, K = 3–11). They are standalone and not yet called by `02_mc_simulation.R` or the master pipeline — run them directly with `source("R/02a_mc_sampling_uniform_crosstab.R")` etc. once ready to integrate.
 
 ### Data (`R/data/raw/`)
@@ -81,6 +90,18 @@ Everything below was explored at some point but is **not** part of the live pipe
 - `scratch/` — informal dev/prototype scripts.
 - `scripts_demos/`, `scripts_tests/` — leftovers from an earlier `here()`-path-conversion effort.
 - `WHAT_EACH_FILE_DOES.md`, `r_code_reorganization_notes.md`, `correlation-bounds-readme.md` — superseded planning/orientation docs from earlier reorganizations.
+
+### Manuscripts, notes, and historical material
+
+- `paper/` — manuscript sources, intentionally retained versioned drafts and build artifacts, render helpers, and `elastic_bounds_lit_review.docx` / `elastic_bounds_lit_review.pdf`.
+- `Notes/` — working research notes, meeting memos, supporting checks, and their useful PDF/DOCX outputs. `distribution_families_and_asymmetry.md` is the research note formerly named `ClaudeMD.md`, not an agent instructions file.
+- `Meetings/` — local, gitignored meeting transcripts.
+- `old_papers/` — separate or historical papers and reference-only archives, not live analysis code.
+  - `legacy_unique/` — unique files retained from the removed `ElasticBoundsPearson_s_r_GH/` nested copy, with their original relative paths. Includes historical code variants, bibliography snapshots, and rendered documents; do not treat these as current implementations.
+  - `notes_render_archive/` — older consolidated-analysis HTML, its supporting `_files/` assets, and generated LaTeX moved out of `Notes/`. Keep the HTML and assets together so relative links work. Sources and the PDF remain in `Notes/`; disposable `.aux`, `.log`, and `.toc` files were removed.
+- The nested `old_papers/ElasticBoundsPearson_s_r_GH/` copy was pruned after byte-for-byte duplicate checks; unique non-metadata material was preserved in `legacy_unique/`.
+- Empty legacy directories `R/analysis/`, `R/examples/`, `docs/`, `scripts/`, and `test_files/` were removed. The live pipeline remains directly under `R/`, not in those former locations.
+- The duplicate `R/02c_mc_sampling_polytope_margin_fixed.R` was removed; use `R/02c_mc_sampling_margin_fixed_polytope.R`.
 
 ### Output (`output/`)
 - `output/data/*.rds` — computed bounds data frames (BES + Monte Carlo)
