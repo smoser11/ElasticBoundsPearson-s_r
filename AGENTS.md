@@ -86,7 +86,8 @@ Everything below was explored at some point but is **not** part of the live pipe
 
 - `paper/` — manuscript sources, intentionally retained versioned drafts and build artifacts, render helpers, and `elastic_bounds_lit_review.docx` / `elastic_bounds_lit_review.pdf`.
 - `Notes/` — working research notes, meeting memos, supporting checks, and their useful PDF/DOCX outputs. `distribution_families_and_asymmetry.md` is the research note formerly named `ClaudeMD.md`, not an agent instructions file.
-- `Meetings/` — local, gitignored meeting transcripts.
+- `Meetings/` — local, gitignored meeting transcripts. `Meetings/Claude_sessions/` holds exported Claude Code session transcripts (indexed in `Notes/<date>_Claude_session_index.md`).
+- `tools/` — helper scripts outside the analysis pipeline: `tools/zotero_pdf/` (DOI → Zotero import, attaching PDFs via Zotero's local API, Chrome snippets for UoN PDF access) and `tools/transcript_to_markdown.py` (readable version of a session export).
 - `old_papers/` — separate or historical papers and reference-only archives, not live analysis code.
   - `legacy_unique/` — unique files retained from the removed `ElasticBoundsPearson_s_r_GH/` nested copy, with their original relative paths. Includes historical code variants, bibliography snapshots, and rendered documents; do not treat these as current implementations.
   - `notes_render_archive/` — older consolidated-analysis HTML, its supporting `_files/` assets, and generated LaTeX moved out of `Notes/`. Keep the HTML and assets together so relative links work. Sources and the PDF remain in `Notes/`; disposable `.aux`, `.log`, and `.toc` files were removed.

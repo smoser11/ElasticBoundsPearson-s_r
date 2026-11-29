@@ -1,0 +1,21 @@
+== Part A: Type I error of the two-sided t-test at .05, marginals sampled each time ==
+n =   50: opposite skew 0.0524 | same skew 0.0522
+n =  200: opposite skew 0.0430 | same skew 0.0425
+n = 1000: opposite skew 0.0483 | same skew 0.0489
+
+== Part B: fixed marginals (permutation null), 40,000 permutations per row ==
+        n r_min  r_max crit_r null_sd one_over_sqrt_n1 lower_tail upper_tail
+[1,]   20    -1 0.1538 0.4438  0.2316           0.2294     0.0623     0.0000
+[2,]   50    -1 0.1424 0.2787  0.1428           0.1429     0.0633     0.0000
+[3,]  100    -1 0.1442 0.1966  0.1002           0.1005     0.0440     0.0000
+[4,]  200    -1 0.1442 0.1388  0.0710           0.0709     0.0384     0.0041
+[5,] 1000    -1 0.1442 0.0620  0.0315           0.0316     0.0290     0.0185
+     two_sided
+[1,]    0.0623
+[2,]    0.0633
+[3,]    0.0440
+[4,]    0.0425
+[5,]    0.0475
+
+Reading: two-sided size stays near .05, but when r_max < critical r the upper tail is empty
+(no power for positive association), and the tails stay unequal even at n = 1000.

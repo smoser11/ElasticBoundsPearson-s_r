@@ -17,10 +17,11 @@ output/
 paper/                          Current manuscript, earlier drafts, render helpers,
                                 and elastic_bounds_lit_review.{docx,pdf}
 Notes/                          Research notes, meeting memos, and supporting checks
-Meetings/                       Local meeting transcripts (gitignored)
-literature/                     Reference papers
+Meetings/                       Local meeting and Claude-session transcripts (gitignored)
+literature/                     Full-text reference PDFs (gitignored; publisher copyright)
 data/ANES/                      Local ANES input data (gitignored)
 replication/                    External replication code (Git submodule)
+tools/                          Helper scripts (Zotero/PDF import, transcript export)
 old_papers/                     Historical and separate papers
   legacy_unique/                Unique material preserved from the old nested copy
   notes_render_archive/         Older Notes HTML, its assets, and generated LaTeX
