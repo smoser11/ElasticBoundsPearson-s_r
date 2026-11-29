@@ -51,6 +51,7 @@ DOI 10.1177/001316449105100403. **UoN has no access** (SAGE "Restricted access")
   - Ferguson (1941);
   - Guilford (1965), "The minimal phi coefficient and the maximal phi", *EPM* 25: 3–8.
 - **Still unknown:** whether they discuss matrices of φ/φ_max values, or factor analysis of them. That needs the full text (interlibrary loan).
+- **Update, 29 November 2026:** the full text (10 pages) is now in `literature/DavenportJr. and El-Sanhurry - 1991 - PhiPhimax Review and Synthesis.pdf`, added 23 November, together with Cureton (1959). Neither has been read yet.
 
 ## Carroll (1961), *Psychometrika* 26: 347–372
 
