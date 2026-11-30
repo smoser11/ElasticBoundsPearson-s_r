@@ -34,7 +34,7 @@ As promised, here is my summary of our meeting on Friday 23 October, and our hom
 
 **Where the numbers come from.** There are three kinds of number in this memo.
 
-1. **Numbers from our own analyses.** These are produced by the R scripts in our GitHub repository ([github.com/smoser11/ElasticBoundsPearson-s_r](https://github.com/smoser11/ElasticBoundsPearson-s_r)), and re-checked by [`Notes/20261030_Memo_checks.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/Notes/20261030_Memo_checks.R), whose output is in [`Notes/20261030_Memo_checks_output.txt`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/Notes/20261030_Memo_checks_output.txt). "(checks §n)" points to the relevant section of that output. The inputs are:
+1. **Numbers from our own analyses.** These are produced by the R scripts in our GitHub repository ([github.com/smoser11/ElasticBoundsPearson-s_r](https://github.com/smoser11/ElasticBoundsPearson-s_r)), and re-checked by [`Notes/20261030_Memo_checks.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/Notes/20261030_Memo_checks.R), whose output is in [`Notes/20261030_Memo_checks_output.txt`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/Notes/20261030_Memo_checks_output.txt). "(checks §n)" points to the relevant section of that output. The inputs are:
    - the BES pairs file you built from the BES 2019 face-to-face survey, which holds the marginal frequencies and the correlation for each pair;
    - the public ANES Cumulative Data File, which has to be downloaded from electionstudies.org;
    - simulated data.
@@ -152,7 +152,7 @@ You argued for a narrower scope. Whether the corrected matrix stays invertible i
 
 # What `R/08`, `R/09` and `R/10` did {#sec-scripts}
 
-These scripts are on the [`anes-trend-decomposition` branch](https://github.com/smoser11/ElasticBoundsPearson-s_r/tree/anes-trend-decomposition) of our GitHub repository and are not yet part of the main pipeline. The ANES data are not in the repository, because ANES terms don't allow redistribution; anyone re-running the scripts downloads the ANES Cumulative Data File themselves. I ran them between 15 and 20 October, after the memo of 15 October proposed an ANES pilot.
+These scripts are on the [`anes-trend-decomposition` branch](https://github.com/smoser11/ElasticBoundsPearson-s_r/tree/9f6fc5493e96a0bd3771e07636b96c274aa47508) of our GitHub repository and are not yet part of the main pipeline. The ANES data are not in the repository, because ANES terms don't allow redistribution; anyone re-running the scripts downloads the ANES Cumulative Data File themselves. I ran them between 15 and 20 October, after the memo of 15 October proposed an ANES pilot.
 
 ## Two facts that frame all three {#sec-facts}
 
@@ -175,7 +175,7 @@ So the mechanical part is the *product* of two quantities: how much of the ceili
 
 ## `R/08`: ANES correlations and their exact bounds, year by year {#sec-r08}
 
-Script: [`R/08_anes_pairs_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/08_anes_pairs_bounds.R).
+Script: [`R/08_anes_pairs_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/08_anes_pairs_bounds.R).
 
 **Question.** Can we reproduce the correlations in @bald08-partisans and @kozl21-issue, and compute the exact $r_{\min}$ and $r_{\max}$ for every item pair in every year?
 
@@ -198,7 +198,7 @@ Script: [`R/08_anes_pairs_bounds.R`](https://github.com/smoser11/ElasticBoundsPe
 
 ## `R/09`: splitting the trends into "bounds moving" and "position within the bounds" {#sec-r09}
 
-Script: [`R/09_anes_alignment_decomposition.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/09_anes_alignment_decomposition.R).
+Script: [`R/09_anes_alignment_decomposition.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/09_anes_alignment_decomposition.R).
 
 **Question.** How much of the reported trends in issue alignment [@kozl21-issue] and issue partisanship [@bald08-partisans] comes from the bounds moving?
 
@@ -255,7 +255,7 @@ The two parts don't add up exactly to the total, because each comes from its own
 
 ## `R/10`: can the item frequencies alone predict spurious factors? (pilot) {#sec-r10}
 
-Script: [`R/10_fa_ceiling_diagnostic_pilot.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/10_fa_ceiling_diagnostic_pilot.R).
+Script: [`R/10_fa_ceiling_diagnostic_pilot.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/10_fa_ceiling_diagnostic_pilot.R).
 
 **Question.** Factor analysis of Pearson correlations can produce "factors discriminating between left and right skewed items (known as difficulty factors)", especially "when skew varies strongly between items" [@eijk15-risky, p. 4]. You raised this on 7 July. Can we tell from the item frequencies alone when this will happen, and whether a second factor that appears is spurious?
 
@@ -360,7 +360,7 @@ $$
 where $W_2$ is the (2-)Wasserstein distance between two distributions.
 
 - **Why it holds:** for standardized variables $E[(Z_X - Z_Y)^2] = 2 - 2r$, and $W_2^2$ is the smallest value of that expectation over all joint distributions with the given marginals.
-- **Check on our data:** across all 7,503 BES pairs, the formulas match the bounds computed by sorting in [`R/01_bes_compute_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/01_bes_compute_bounds.R) to within $2 \times 10^{-13}$ (checks §2).
+- **Check on our data:** across all 7,503 BES pairs, the formulas match the bounds computed by sorting in [`R/01_bes_compute_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/01_bes_compute_bounds.R) to within $2 \times 10^{-13}$ (checks §2).
 
 In words:
 
@@ -400,7 +400,7 @@ Before we invest in a data set, we should check two things:
 
 *Why this is here:* I misstated the numbers in the meeting, and framing B's remedy depends on getting them right (decision D5).
 
-In the meeting I said uncorrected correlation matrices fail in "less than 10%" of cases. That was wrong. In our checks ([`R/06_correlation_adjustment.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/06_correlation_adjustment.R); checks §7):
+In the meeting I said uncorrected correlation matrices fail in "less than 10%" of cases. That was wrong. In our checks ([`R/06_correlation_adjustment.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/06_correlation_adjustment.R); checks §7):
 
 - **Uncorrected Pearson matrices never failed.**
 - **Rescaled matrices failed only in deliberately adversarial simulated settings** (6–8 items, latent correlations .3–.85, $n$ = 40–300; 300 matrices):
@@ -421,7 +421,7 @@ In the meeting I said uncorrected correlation matrices fail in "less than 10%" o
 
 My reading is that this makes no difference to the bounds, but please check. The correlation and its bounds are both computed from the cases that are valid on *both* items. Writing those marginals as counts or as proportions gives identical bounds, because $r$ doesn't depend on $N$.
 
-What matters is that the marginals come from the same cases as $r$. Our BES pairs file stores pairwise-complete marginals, which differ slightly across pairs for the same item, and [`R/01_bes_compute_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/anes-trend-decomposition/R/01_bes_compute_bounds.R) uses them. Whether "don't know" should count as a substantive category is a separate measurement choice.
+What matters is that the marginals come from the same cases as $r$. Our BES pairs file stores pairwise-complete marginals, which differ slightly across pairs for the same item, and [`R/01_bes_compute_bounds.R`](https://github.com/smoser11/ElasticBoundsPearson-s_r/blob/9f6fc5493e96a0bd3771e07636b96c274aa47508/R/01_bes_compute_bounds.R) uses them. Whether "don't know" should count as a substantive category is a separate measurement choice.
 
 ## Data for comparisons within one survey {#sec-data}
 
