@@ -87,7 +87,7 @@ The research content is in the other five consolidated documents (§8).
 | 2026-11-11 | Cees's options memo | `CvdE to SM - Options from discussion 27-10-20205.docx` (the filename date is wrong) |
 | 2026-11-16/19 | Checks: Miller & Stouthard; ANES moral issues (the 31 Oct claim overstated); bound shapes; split rescaling and all rescalings in factor analysis; factor-analysis literature | `R/checks/`; [SI] |
 | 2026-11-29 | ANES branch merged into `main`; nested old copy pruned; session materials archived | [CP]; [SI] |
-| 2026-11-30 | Manuscript render switched to the 2026 master bib (commit `aa249f1`, which also added the bib itself to GitHub); notes consolidated into these documents; the folders reorganised (`correspondence/`, `archive/` and `data/` at the top level, the check scripts in `R/checks/`); manuscript v7 made from v6b, with the author order changed | git log; `archive/absorbed/20261130_repo_consolidation-plan.md`; `paper/ElasticBounds-r_v7.qmd` |
+| 2026-11-30 | Manuscript render switched to the 2026 master bib (commit `aa249f1`, which also added the bib itself to GitHub); notes consolidated into these documents and merged into `main` (`e07c5cf`; rollback in `20261130_repo_merge-record.md`); the folders reorganised (`correspondence/`, `archive/` and `data/` at the top level, the check scripts in `R/checks/`); manuscript v7 made from v6b, with the author order changed | git log; `archive/absorbed/20261130_repo_consolidation-plan.md`; `paper/ElasticBounds-r_v7.qmd` |
 
 **Earlier titles** (from `archive/old_papers/`):
 
@@ -153,7 +153,7 @@ The naming conventions are listed in `Notes/INDEX.md`. The consolidation is reco
 
 **Open housekeeping:**
 
-- **The master bib is on GitHub.** `paper/scottAll5-BBL-URLdoi2026.bib` was committed in `aa249f1` and so is now public. It holds bibliographic fields only. It is to be untracked (`git rm --cached`) and gitignored; it would stay in history.
+- **The master bib was on GitHub** from `aa249f1` until 30 Nov 2026, when it was untracked. `paper/scottAll5-BBL-URLdoi2026.bib` is now local and gitignored, but it stays in the history. It holds bibliographic fields only.
 - **`CLAUDE.md` and `AGENTS.md` are out of date:**
   - the master script runs stages 01–07, not 01–05;
   - `R/10` isn't listed;

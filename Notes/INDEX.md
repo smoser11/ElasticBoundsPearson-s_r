@@ -53,6 +53,8 @@ His draft documents are in `paper/`. `LICENSE` (CC0) also stays.
 
 Both are gitignored and kept as they are.
 
+**Repository record.** `20261130_repo_merge-record.md` records the 30 Nov 2026 merge of this reorganisation into `main`, with the commits involved and how to roll it back. Move it to `archive/absorbed/` once no rollback is needed.
+
 ## Naming conventions
 
 | What | Pattern | Example |
