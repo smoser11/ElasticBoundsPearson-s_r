@@ -213,8 +213,8 @@ So p-values, likelihood-ratio tests and BIC-based link selection aren't meaningf
 | CB1 | `memo to Scott about betareg analyses.docx` (Cees, 3–9 Sep 2026) | Unchanged (Cees's document) |
 | CB2 | `determinants of shrinkage - beta regressions.docx` (Cees, 18 Aug – 9 Sep 2026) | Unchanged (Cees's document) |
 | T12 | `paper/Tables 1 and 2.docx` (Cees) | Unchanged |
-| NM | `memos/20261020_lit_novelty-memo.md` | Stays (correspondence) |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
 | MS | `archive/absorbed/20261023_plan_meeting-summary.md` | Archived |
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` | Archived |
 | VM | `archive/absorbed/20260322_plan_voice-memo-draft-v4b.txt` | Archived |

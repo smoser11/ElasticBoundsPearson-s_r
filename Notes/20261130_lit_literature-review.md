@@ -7,7 +7,7 @@
 - the literature table (CSV);
 - the separate literature index.
 
-It summarises the two AI-generated reviews, which are kept in `literature/`: the Consensus report, and the "compass" overview.
+It summarises the two AI-generated reviews, which are kept in `archive/ai_reviews/`: the Consensus report, and the "compass" overview.
 
 **How to read it.**
 
@@ -185,7 +185,7 @@ Sources: [SI; OM].
 - It also mentions sign-based resampling (Luger 2024; not in master bib), whose description, about "centered returns", suggests finance, so it is probably irrelevant.
 - Its claims about R packages and BES applications have not been checked.
 
-**The literature table** (local `literature/20261124_lit_ordinal-association-table.csv`; 12 rows) lists:
+**The literature table** (local `archive/ai_reviews/20261124_lit_ordinal-association-table.csv`; 12 rows) lists:
 
 - Hutson & Yu;
 - Grønneberg & Foldnes;
@@ -235,11 +235,11 @@ All are covered above.
 |---|---|---|
 | SN | `archive/absorbed/20261020_lit_shojima-2025.md` | Archived |
 | FN | `archive/absorbed/20261119_lit_fa-categorization.md` | Archived |
-| NM | `memos/20261020_lit_novelty-memo.md` | Stays (correspondence) |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
-| CR | `literature/20260429_lit_ai-review-consensus.docx` (+ `.pdf`) | Stays (AI-generated, not checked) |
-| CP | `literature/20250811_lit_ai-review-compass.md` | Stays (AI-generated, not checked) |
-| — | `literature/20261124_lit_ordinal-association-table.csv` (local) | Stays |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| CR | `archive/ai_reviews/20260429_lit_ai-review-consensus.docx` (+ `.pdf`) | Archived (AI-generated, not checked) |
+| CP | `archive/ai_reviews/20250811_lit_ai-review-compass.md` | Archived (AI-generated, not checked) |
+| — | `archive/ai_reviews/20261124_lit_ordinal-association-table.csv` (local) | Archived (gitignored) |
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` | Archived |
 | MS | `archive/absorbed/20261023_plan_meeting-summary.md` | Archived |
 | SI | `archive/absorbed/20261129_session_index-directory-review.md` | Archived |

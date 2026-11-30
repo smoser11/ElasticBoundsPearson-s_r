@@ -158,8 +158,8 @@ Its claim that the widest range comes from "nearly uniform marginal distribution
 
 | Code | File | After this document |
 |---|---|---|
-| NM | `memos/20261020_lit_novelty-memo.md` | Stays (correspondence) |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
 | PO | `archive/2025_chatgpt/Proofs-OrdinalVariables.md` | Archived |
 | PL | `archive/absorbed/20260623_plan_plain-language-bank.md` | Archived |
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` | Archived |
@@ -168,7 +168,7 @@ Its claim that the widest range comes from "nearly uniform marginal distribution
 | VM | `archive/absorbed/20260322_plan_voice-memo-draft-v4b.txt` | Archived |
 | OL | `archive/absorbed/20250620_plan_outline-contingency-to-correlation.md` | Archived |
 | LC | `archive/2025_chatgpt/LLMconvos.md` | Archived |
-| CR | `literature/20260429_lit_ai-review-consensus.docx` | Stays (AI-generated, not checked) |
+| CR | `archive/ai_reviews/20260429_lit_ai-review-consensus.docx` | Archived (AI-generated, not checked) |
 | FO | `Meetings/Final Improved Response- Structured Paper Outline.md` (local only) | Unchanged |
 
 **Check scripts:** `checks/20261020_infer_ttest-permutation` and `checks/20261130_shrink_bes-mc-checks`.

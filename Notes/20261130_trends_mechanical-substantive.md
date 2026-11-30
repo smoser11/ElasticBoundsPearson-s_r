@@ -189,8 +189,8 @@ The LP dual gives how much each category's shift moves r_max [Theory §3.5]. Whe
 
 | Code | File | After this document |
 |---|---|---|
-| NM | `memos/20261020_lit_novelty-memo.md` | Stays (correspondence) |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
 | CO | `CvdE to SM - Options from discussion 27-10-20205.docx` (Cees) | Unchanged |
 | MS | `archive/absorbed/20261023_plan_meeting-summary.md` | Archived |
 | SI | `archive/absorbed/20261129_session_index-directory-review.md` | Archived; the project log carries its content |

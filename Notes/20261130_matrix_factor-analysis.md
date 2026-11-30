@@ -182,8 +182,8 @@ This matters here because the BES marginals and correlations are pairwise-comple
 | LC | `archive/2025_chatgpt/LLMconvos.md` | Archived |
 | RD | `paper/Rough draft text CvdE v3.docx` (Cees) | Unchanged |
 | CO | `CvdE to SM - Options from discussion 27-10-20205.docx` (Cees, 11 Nov 2026) | Unchanged |
-| NM | `memos/20261020_lit_novelty-memo.md` | Stays (correspondence) |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
 | MS | `archive/absorbed/20261023_plan_meeting-summary.md` | Archived |
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` | Archived |
 | PL | `archive/absorbed/20260623_plan_plain-language-bank.md` | Archived |

@@ -1,7 +1,7 @@
 # 20261030_multi_memo-checks.R (formerly 20261030_Memo_checks.R)
 #
 # Recomputes the numbers from our own analyses that are quoted in the memo to Cees
-# (Notes/memos/20261031_plan_memo-to-cees.qmd), from the data and saved outputs
+# (Notes/correspondence/20261031_plan_memo-to-cees.qmd), from the data and saved outputs
 # in this repository. Numbers quoted from published work are NOT recomputed: we have no
 # access to other authors' data. The one exception is Shojima's (2025) bounds (section 3),
 # which depend only on the marginals printed in his tables. Section 4 re-estimates

@@ -8,10 +8,11 @@
 2. They are then applied to your main folder, committed and pushed.
 3. Nothing reaches `main` or GitHub without your OK.
 
-**Status on 30 Nov 2026: consolidation done and staged, not committed.**
+**Status on 30 Nov 2026: consolidation committed and pushed on its own branch; a small follow-up simplification is staged.**
 
-- The work is on branch `claude/repo-docs-audit-66262f`, in this session's separate copy of the repo.
-- Your main folder is unchanged, except for the outline file you asked me to move into `Meetings/`.
+- The work is on branch `claude/repo-docs-audit-66262f` (on GitHub, separate from `main`). Your project folder is checked out on it.
+- The branch already includes `main` up to `a2caa35` (the 2026 bib and the memo's repointed links).
+- Staged, not committed: `Notes/memos/` renamed `Notes/correspondence/`, and the two AI-generated reviews moved from `Notes/literature/` to `Notes/archive/ai_reviews/`, which removes the clash with the top-level `literature/` folder.
 - `consolidation/overlap-map.md` records the duplicates, versions and contradictions found before consolidating. It is a dated snapshot and uses the old file names; the table at the end translates them.
 
 ## Decisions (30 Nov 2026)
@@ -24,7 +25,8 @@
 | Exact duplicates | Removed (outside `Meetings/` and `literature/`) |
 | Cees's own documents | Unchanged, under their original names |
 | `paper/` | Manuscript material only; planning notes moved out |
-| AI-generated reviews | Kept in `Notes/literature/`, summarised in the literature document, marked "not checked" |
+| AI-generated reviews | Kept in `Notes/archive/ai_reviews/` (first placed in `Notes/literature/`, moved there on 30 Nov to avoid the clash with the top-level `literature/`), summarised in the literature document, marked "not checked" |
+| Memos to Cees | In `Notes/correspondence/` (renamed from `memos/` on 30 Nov) |
 | `Final Improved Response- Structured Paper Outline.md` | Moved to `Meetings/` (done) |
 | File names | `YYYYMMDD_strand_topic` |
 | Framing (A, B or the R Journal option) | Not settled |
@@ -63,11 +65,10 @@
 
 | Step | What |
 |---|---|
-| 1 | You review the staged changes, starting from `Notes/INDEX.md` |
-| 2 | Commit on the branch |
-| 3 | Apply to your main folder: bring the branch up to date with `main` (your commit `aa249f1`); untrack the master bib (`git rm --cached paper/scottAll5-BBL-URLdoi2026.bib`, so the new `.gitignore` entry takes effect; it stays in history); move the local CSV `Notes/Ordinal Data & Association Methods.csv` to `Notes/literature/20261124_lit_ordinal-association-table.csv` (it stays gitignored). `Meetings/` and `literature/` are untouched |
-| 4 | Push to GitHub, with your OK |
-| 5 | Update Claude's project memory notes, which name some of the old paths |
+| 1 | Review and commit the staged simplification on the branch |
+| 2 | When you're ready: merge the branch into `main`, and untrack the master bib (`git rm --cached paper/scottAll5-BBL-URLdoi2026.bib`, so the `.gitignore` entry takes effect; it stays in history). The local CSV is already moved to `Notes/archive/ai_reviews/20261124_lit_ordinal-association-table.csv` (gitignored). `Meetings/` and `literature/` are untouched |
+| 3 | Push `main` to GitHub, with your OK |
+| 4 | Update Claude's project memory notes, which name some of the old paths |
 | — | Optional housekeeping listed in the project log §7: `CLAUDE.md` details (stages 01–07; `R/10`; Monte Carlo K values); the `R/06` reporting bugs |
 
 ## Layout
@@ -83,9 +84,8 @@ Notes/
   20261130_lit_literature-review.md |
   20261130_plan_project-log.md     /
   checks/            R scripts + outputs backing every number
-  memos/             correspondence to Cees (novelty memo; 31 Oct memo)
-  literature/        the two AI-generated reviews (+ the local CSV)
-  archive/2025_chatgpt/  archive/absorbed/  archive/superseded/
+  correspondence/    memos to Cees (novelty memo; 31 Oct memo)
+  archive/2025_chatgpt/  archive/absorbed/  archive/superseded/  archive/ai_reviews/
   [Cees's documents and LICENSE at the top level, unchanged]
 Meetings/    unchanged (local only)
 literature/  unchanged (local only)
@@ -100,8 +100,8 @@ paper/       manuscripts, build files, bibliographies, Cees's draft documents
 | `Notes/20260618_Homework_Scott_Cees_ElasticBounds.md` | `Notes/archive/absorbed/20260618_plan_meeting-homework.md` |
 | `Notes/20260618_Homework_Scott_Cees_ElasticBounds.pdf` | `Notes/archive/absorbed/20260618_plan_meeting-homework.pdf` |
 | `Notes/20261020_Claude_session_index.md` | `Notes/archive/absorbed/20261020_session_index-betareg-anes.md` |
-| `Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.md` | `Notes/memos/20261020_lit_novelty-memo.md` |
-| `Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.pdf` | `Notes/memos/20261020_lit_novelty-memo.pdf` |
+| `Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.md` | `Notes/correspondence/20261020_lit_novelty-memo.md` |
+| `Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.pdf` | `Notes/correspondence/20261020_lit_novelty-memo.pdf` |
 | `Notes/20261020_continuous_bounds_examples.R` | `Notes/checks/20261020_asym_continuous-examples.R` |
 | `Notes/20261020_continuous_bounds_examples_output.txt` | `Notes/checks/20261020_asym_continuous-examples_output.txt` |
 | `Notes/20261020_dual_elasticity_check.R` | `Notes/checks/20261020_theory_dual-elasticity.R` |
@@ -112,12 +112,12 @@ paper/       manuscripts, build files, bibliographies, Cees's draft documents
 | `Notes/20261030_Memo_Scott_Cees_Meeting20261023.docx` | `Notes/archive/superseded/20261030_Memo_Scott_Cees_Meeting20261023.docx` |
 | `Notes/20261030_Memo_Scott_Cees_Meeting20261023.pdf` | `Notes/archive/superseded/20261030_Memo_Scott_Cees_Meeting20261023.pdf` |
 | `Notes/20261030_Memo_Scott_Cees_Meeting20261023.qmd` | `Notes/archive/superseded/20261030_Memo_Scott_Cees_Meeting20261023.qmd` |
-| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.docx` | `Notes/memos/20261031_plan_memo-to-cees.docx` |
-| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.pdf` | `Notes/memos/20261031_plan_memo-to-cees.pdf` |
-| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.qmd` | `Notes/memos/20261031_plan_memo-to-cees.qmd` |
+| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.docx` | `Notes/correspondence/20261031_plan_memo-to-cees.docx` |
+| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.pdf` | `Notes/correspondence/20261031_plan_memo-to-cees.pdf` |
+| `Notes/20261030_Memo_Scott_Cees_Meeting20261031.qmd` | `Notes/correspondence/20261031_plan_memo-to-cees.qmd` |
 | `Notes/20261030_Memo_checks.R` | `Notes/checks/20261030_multi_memo-checks.R` |
 | `Notes/20261030_Memo_checks_output.txt` | `Notes/checks/20261030_multi_memo-checks_output.txt` |
-| `Notes/20261030_Memo_references.bib` | `Notes/memos/20261031_plan_memo-to-cees.bib` |
+| `Notes/20261030_Memo_references.bib` | `Notes/correspondence/20261031_plan_memo-to-cees.bib` |
 | `Notes/20261116_MillerStouthard_check.R` | `Notes/checks/20261116_trends_miller-stouthard.R` |
 | `Notes/20261116_MillerStouthard_check_output.txt` | `Notes/checks/20261116_trends_miller-stouthard_output.txt` |
 | `Notes/20261118_ANES_moral_check.R` | `Notes/checks/20261118_trends_anes-moral.R` |
@@ -148,7 +148,7 @@ paper/       manuscripts, build files, bibliographies, Cees's draft documents
 | `Notes/PCA and FA PSD requirement.md` | `Notes/archive/2025_chatgpt/PCA and FA PSD requirement.md` |
 | `Notes/PermutationDist_ordinalR.pdf` | `Notes/archive/2025_chatgpt/PermutationDist_ordinalR.pdf` |
 | `Notes/Proofs-OrdinalVariables.md` | `Notes/archive/2025_chatgpt/Proofs-OrdinalVariables.md` |
-| `Notes/compass_artifact_wf-c1269738-2ad8-4ea3-a7ce-3bd081946a5a_text_markdown.md` | `Notes/literature/20250811_lit_ai-review-compass.md` |
+| `Notes/compass_artifact_wf-c1269738-2ad8-4ea3-a7ce-3bd081946a5a_text_markdown.md` | `Notes/archive/ai_reviews/20250811_lit_ai-review-compass.md` |
 | `Notes/distribution_families_and_asymmetry.md` | `Notes/archive/absorbed/20260620_asym_distribution-families.md` |
 | `Notes/untitled text 28.txt` | `Notes/archive/2025_chatgpt/untitled text 28.txt` |
 | `Notes/vcov_PSD.html` | `Notes/archive/2025_chatgpt/vcov_PSD.html` |
@@ -159,8 +159,8 @@ paper/       manuscripts, build files, bibliographies, Cees's draft documents
 | `paper/FromContingencyTables2Correlation.md` | `Notes/archive/superseded/FromContingencyTables2Correlation.md` |
 | `paper/FromContingencyTables2Correlation_v1.md` | `Notes/archive/absorbed/20250620_plan_outline-contingency-to-correlation.md` |
 | `paper/PlainLanguageExplanations.md` | `Notes/archive/absorbed/20260623_plan_plain-language-bank.md` |
-| `paper/elastic_bounds_lit_review.docx` | `Notes/literature/20260429_lit_ai-review-consensus.docx` |
-| `paper/elastic_bounds_lit_review.pdf` | `Notes/literature/20260429_lit_ai-review-consensus.pdf` |
+| `paper/elastic_bounds_lit_review.docx` | `Notes/archive/ai_reviews/20260429_lit_ai-review-consensus.docx` |
+| `paper/elastic_bounds_lit_review.pdf` | `Notes/archive/ai_reviews/20260429_lit_ai-review-consensus.pdf` |
 
 **Added:** `consolidation/overlap-map.md`; `consolidation/consolidation-plan.md` (untracked until committed); `Notes/20261130_infer_inference-simulation.md`; `Notes/20261130_lit_literature-review.md`; `Notes/20261130_matrix_factor-analysis.md`; `Notes/20261130_plan_project-log.md`; `Notes/20261130_shrink_bes-audit.md`; `Notes/20261130_theory_bounds.md`; `Notes/20261130_trends_mechanical-substantive.md`; `Notes/INDEX.md`; `Notes/checks/20261130_matrix_pairwise-psd.R`; `Notes/checks/20261130_matrix_pairwise-psd_output.txt`; `Notes/checks/20261130_shrink_bes-mc-checks.R`; `Notes/checks/20261130_shrink_bes-mc-checks_output.txt`; `Notes/checks/20261130_theory_consolidated-checks.R`; `Notes/checks/20261130_theory_consolidated-checks_output.txt`
 

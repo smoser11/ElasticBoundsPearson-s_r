@@ -2,7 +2,7 @@
 #
 # Does the usual t-test for Pearson's r go wrong when the attainable bounds are tight?
 # Supports the "Hypothesis Testing" discussion in the 20 Oct 2026 novelty memo
-# (Notes/memos/20261020_lit_novelty-memo.md). Recreated on 29 Nov 2026
+# (Notes/correspondence/20261020_lit_novelty-memo.md). Recreated on 29 Nov 2026
 # from the code run in the 13-20 Oct 2026 Claude session (originals were in /tmp).
 #
 # Part A: marginals sampled afresh each replication (the usual sampling model).

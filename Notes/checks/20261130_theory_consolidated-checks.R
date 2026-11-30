@@ -42,7 +42,7 @@ P_upper <- function(px, py) cellwise(px, py, function(Fx, Fy, i, j)
 W <- function(u, v) max(u + v - 1, 0)
 P_lower <- function(px, py) cellwise(px, py, function(Fx, Fy, i, j)
   W(Fx[i + 1], Fy[j + 1]) - W(Fx[i], Fy[j + 1]) - W(Fx[i + 1], Fy[j]) + W(Fx[i], Fy[j]))
-# The lower-table formula as written in Notes/Ordinal Variables and Correlation.md
+# The lower-table formula as written in Notes/archive/2025_chatgpt/Ordinal Variables and Correlation.md
 P_lower_chat <- function(px, py) cellwise(px, py, function(Fx, Fy, i, j)
   max(0, Fx[i + 1] + Fy[j + 1] - 1 - max(Fx[i] + Fy[j + 1], Fx[i + 1] + Fy[j] - 1)))
 rand_counts <- function(K, N) as.vector(rmultinom(1, N, rgamma(K, 1)))

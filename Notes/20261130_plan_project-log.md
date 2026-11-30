@@ -25,7 +25,7 @@ The research content is in the other five consolidated documents (§8).
 
 - **What Cees sees as still novel [CO]:** the R package; the descriptive analysis of shrinkage in real survey data; the implications for procedures built on correlations (factor analysis, SEM).
   - A check of 18 Nov found that no R package exists yet, and that CRAN's `GenOrd` already computes bound matrices [SI].
-- **Unsent correspondence.** As of 29 Nov, neither the memo of 31 Oct (`memos/20261031_plan_memo-to-cees.qmd`) nor the email drafted in the November sessions has been sent [SI]. The drafts are in `Meetings/Claude_sessions/` (local).
+- **Unsent correspondence.** As of 29 Nov, neither the memo of 31 Oct (`correspondence/20261031_plan_memo-to-cees.qmd`) nor the email drafted in the November sessions has been sent [SI]. The drafts are in `Meetings/Claude_sessions/` (local).
 
 ## 2. Decisions waiting for the next meeting (from the 31 Oct memo)
 
@@ -75,15 +75,15 @@ The research content is in the other five consolidated documents (§8).
 | Jul–Aug 2025 | Manuscript v3b–v4 (Cees edited v3c, 26 Jul – 4 Aug); Cees's Tables 1 and 2 (4 Aug); email thread "FW: words" (from 4 Aug) | `paper/`; Meetings index |
 | Aug 2025 | Cees's BES counterexample with \|r_min\| > r_max; the consolidated analysis; reorganisation of the R code (later archived) | [Theory §4.6]; `archive/absorbed/20250821_theory_consolidated-analysis.qmd`; `R/_archive/` |
 | 2026-03-21/22 | Manuscript v5c and v6; Scott's voice memo on v4b (structure notes, then findings from Claude Code: asymmetry a "coin flip"; entropy and C1; categories; the spur) | `paper/`; [VM] |
-| Mar–Apr 2026 | Scott's email of 21 Mar; Cees's email of 6 Apr, doubting how much is new [OM] (thread printed 7 Apr); v6a (12–23 Apr); Consensus literature review (29 Apr) | Meetings index; `paper/`; `literature/20260429_lit_ai-review-consensus.docx` |
+| Mar–Apr 2026 | Scott's email of 21 Mar; Cees's email of 6 Apr, doubting how much is new [OM] (thread printed 7 Apr); v6a (12–23 Apr); Consensus literature review (29 Apr) | Meetings index; `paper/`; `archive/ai_reviews/20260429_lit_ai-review-consensus.docx` |
 | 2026-06-18 | Meeting: agreed structure (introduction; literature review; theory, "metrics of constraint"; Monte Carlo (Scott); BES (Cees); implications (Scott)) and homework | [HW] |
 | 2026-06-20/23 | Manuscript v6b (current); plain-language explanations | `paper/ElasticBounds-r_v6b.qmd`; `archive/absorbed/20260623_plan_plain-language-bank.md` |
 | 2026-07-07 | Meeting; no written summary. Cees asked whether rescaling damages a correlation matrix, and raised difficulty factors | [OM] |
 | Aug–Sep 2026 | Cees's beta-regression memo and draft section; variable list; email "more words" (9 Sep) | Cees's documents in `Notes/`; Meetings index |
 | 2026-10-12/20 | Claude session: review of Cees's analysis; Wasserstein formula; t-test check; novelty search; Shojima read; ANES pilot; factor-analysis pilot | [SX]; novelty memo |
-| 2026-10-15 / 20 | Novelty memo to Cees | `memos/20261020_lit_novelty-memo.md` |
+| 2026-10-15 / 20 | Novelty memo to Cees | `correspondence/20261020_lit_novelty-memo.md` |
 | 2026-10-23 | Meeting: most theory in print; framings A and B; groups whose marginals differ; one measure or two bounds; invertibility | [MS]; [OM] |
-| 2026-10-30 / 31 | Memo to Cees on the meeting, with checks, decisions D1–D8 and homework (not yet sent) | `memos/20261031_plan_memo-to-cees.qmd` |
+| 2026-10-30 / 31 | Memo to Cees on the meeting, with checks, decisions D1–D8 and homework (not yet sent) | `correspondence/20261031_plan_memo-to-cees.qmd` |
 | 2026-11-11 | Cees's options memo | `CvdE to SM - Options from discussion 27-10-20205.docx` (the filename date is wrong) |
 | 2026-11-16/19 | Checks: Miller & Stouthard; ANES moral issues (the 31 Oct claim overstated); bound shapes; split rescaling and all rescalings in factor analysis; factor-analysis literature | `checks/`; [SI] |
 | 2026-11-29 | ANES branch merged into `main`; nested old copy pruned; session materials archived | [CP]; [SI] |
@@ -140,9 +140,8 @@ These were made in the October–November sessions [SX; SI]:
 
 - seven consolidated documents;
 - `checks/` (the scripts that back their numbers);
-- `memos/` (correspondence to Cees);
-- `literature/` (the two AI-generated reviews and the literature table);
-- `archive/` (everything replaced);
+- `correspondence/` (your memos to Cees, kept as written);
+- `archive/` (everything replaced, with the two AI-generated reviews and the literature table in `archive/ai_reviews/`);
 - Cees's own documents, unchanged.
 
 The reorganisation is recorded in `consolidation/`.
@@ -188,7 +187,7 @@ Contested points between the old notes are numbered C1–C14 in `consolidation/o
 | VM | `archive/absorbed/20260322_plan_voice-memo-draft-v4b.txt` | Archived |
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` (+ `.pdf`) | Archived |
 | MS | `archive/absorbed/20261023_plan_meeting-summary.md` | Archived |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | Stays (correspondence) |
 | CO | `CvdE to SM - Options from discussion 27-10-20205.docx` (Cees) | Unchanged |
 | SX | `archive/absorbed/20261020_session_index-betareg-anes.md` | Archived |
 | SI | `archive/absorbed/20261129_session_index-directory-review.md` | Archived |

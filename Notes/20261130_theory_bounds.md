@@ -320,8 +320,8 @@ Codes used above, and where each source is now.
 | CR | `archive/2025_chatgpt/Cees- r_min MAGNITUDE   Asymmetry in Pearson Correlation.md` | §4.1, §4.6 |
 | DF | `archive/absorbed/20260620_asym_distribution-families.md` (families also in the inference document §6.3) | §4.5 |
 | SN | `archive/absorbed/20261020_lit_shojima-2025.md` (content in `20261130_lit_literature-review.md` §1) | §2.3, §3.5, §5 |
-| NM | `memos/20261020_lit_novelty-memo.md` (correspondence) | §2.4, §2.6, §3.4, §4.2–4.3, §5 |
-| OM | `memos/20261031_plan_memo-to-cees.qmd` (correspondence) | §2.3, §2.6, §3.4, §5 |
+| NM | `correspondence/20261020_lit_novelty-memo.md` | §2.4, §2.6, §3.4, §4.2–4.3, §5 |
+| OM | `correspondence/20261031_plan_memo-to-cees.qmd` | §2.3, §2.6, §3.4, §5 |
 | VM | `archive/absorbed/20260322_plan_voice-memo-draft-v4b.txt` | C3, C4 |
 | T12 | `paper/Tables 1 and 2.docx` (Cees; unchanged) | §4.6 |
 

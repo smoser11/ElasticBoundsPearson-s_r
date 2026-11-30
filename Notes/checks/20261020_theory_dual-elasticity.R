@@ -1,7 +1,7 @@
 # 20261020_theory_dual-elasticity.R (formerly 20261020_dual_elasticity_check.R)
 #
 # The LP dual of the r_max problem as "elasticity" of the bounds (Shojima 2025, Sect. 4;
-# see Notes/literature/20261020_lit_shojima-2025.md). Checks, on Shojima's Table 3 example:
+# see Notes/archive/absorbed/20261020_lit_shojima-2025.md). Checks, on Shojima's Table 3 example:
 #   1. closed form for the dual price differences:
 #        alpha_{r+1} - alpha_r = (w_{r+1} - w_r) * v*(A_r),
 #      v*(A_r) = item B's score at item A's cumulative cut-point A_r
