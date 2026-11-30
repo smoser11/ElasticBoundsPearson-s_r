@@ -1,0 +1,82 @@
+
+==============================
+ 1. Sorting vs the Frechet-Hoeffding tables (random marginals) 
+==============================
+pairs checked: 4944 (N = 60, K_X and K_Y from 2 to 7)
+max |r(upper FH table) - r_max(sorting)| = 1.65e-14 
+max |r(lower FH table) - r_min(sorting)| = 1.68e-14 
+lower-table formula from the long 2025 chat: margins violated in 1.000 of pairs (max margin error 0.983 )
+
+==============================
+ 2. Two binary items: closed forms vs sorting 
+==============================
+max error, r_max formula: 1.14e-14  r_min formula: 1.54e-14 
+70/30 vs 70/30   r_min = -0.4286  r_max = 1.0000
+90/10 vs 50/50   r_min = -0.3333  r_max = 0.3333
+90/10 vs 10/90   r_min = -1.0000  r_max = 0.1111
+
+==============================
+ 3. Two formulas from the 2025 chats that do not hold 
+==============================
+m_ij = min(n_X=i, n_Y=j) for two 50/50 items with N = 10: table total = 20 (should be 10)
+Equal-probability categories (scores 1..K): chat's closed form vs exact
+  K_X =  2, K_Y =  3: formula 1.2247 | exact r_max 0.8165, r_min -0.8165
+  K_X =  2, K_Y =  5: formula 1.4142 | exact r_max 0.8485, r_min -0.8485
+  K_X =  3, K_Y =  5: formula 1.4434 | exact r_max 0.9238, r_min -0.9238
+  K_X =  4, K_Y =  5: formula 1.2649 | exact r_max 0.9487, r_min -0.9487
+  K_X =  5, K_Y =  7: formula 1.4142 | exact r_max 0.9697, r_min -0.9697
+  K_X =  5, K_Y = 11: formula 1.7889 | exact r_max 0.9757, r_min -0.9757
+  K_X =  4, K_Y =  4: formula 1.0000 | exact r_max 1.0000, r_min -1.0000
+
+==============================
+ 4. Cees's Tables 1 and 2 (n = 12, scores 1..4 unless stated) 
+==============================
+(a) r_min = -0.79466  r_max = 0.87831
+(b) r_min = -1.00000  r_max = 0.71429
+(c) r_min = -0.71429  r_max = 1.00000
+(d) r_min = -1.00000  r_max = 1.00000
+(e) r_min = -0.91168  r_max = 0.91168
+(f) r_min = -1.00000  r_max = 1.00000
+(g) r_min = -0.95673  r_max = 0.95673
+(h) r_min = -0.89923  r_max = 0.89923
+(i) r_min = -0.95818  r_max = 0.31939
+(j) scores 1, 2.25, 2.75, 4: r_min = -0.93321  r_max = 0.33829
+
+==============================
+ 5. Examples A-C in the consolidated analysis (2025) 
+==============================
+A  same K = 5, Y skewed:            r_max = 0.929398758  r_min = -0.881118303 
+A  affine recode 10..50:            r_max = 0.929398758  r_min = -0.881118303 
+A  Y recoded 0,1,1.5,3,10:          r_max = 0.930261031  r_min = -0.863250703 
+B  K = 4 vs 5, Y palindromic:       r_max = 0.912870929  r_min = -0.912870929 
+B  Y recoded 0,1,1.5,3,10:          r_max = 0.580072921  r_min = -0.842041337 
+C  Spearman (midranks), same data:  r_max = 0.920837215  r_min = -0.920837215 
+
+==============================
+ 6. Cees's BES counterexample (|r_min| > r_max) 
+==============================
+N = 3401 | r_max = 0.8502718 | r_min = -0.8991577 
+same values from the FH tables: r_max = 0.8502718  r_min = -0.8991577 
+means: X = 1.228  Y = 2.398 
+
+==============================
+ 7. Symmetry conditions 
+==============================
+identity S_max + S_min = sum x'z: difference = 2.13e-14 
+palindromic Y (10,30,20,30,10), 2000 random X: max | r_max + r_min | = 0 
+same Y, scores 0,1,1.5,3,10: max | r_max + r_min | over 500 X = 0.558 
+Y = (10,30,20,25,15), not palindromic: max | r_max + r_min | over 500 X = 0.065 
+r_min < 0 < r_max in all of 2000 random non-constant pairs: TRUE 
+
+==============================
+ 8. Equally likely categories: exact bounds (scores 1..K) 
+==============================
+       K_Y=2 K_Y=3 K_Y=4 K_Y=5 K_Y=7 K_Y=10 K_Y=11
+K_X=2  1.000 0.816 0.894 0.849 0.857  0.870  0.862
+K_X=3  0.816 1.000 0.913 0.924 0.933  0.938  0.939
+K_X=4  0.894 0.913 1.000 0.949 0.958  0.965  0.964
+K_X=5  0.849 0.924 0.949 1.000 0.970  0.985  0.976
+K_X=7  0.857 0.933 0.958 0.970 1.000  0.985  0.986
+K_X=10 0.870 0.938 0.965 0.985 0.985  1.000  0.991
+K_X=11 0.862 0.939 0.964 0.976 0.986  0.991  1.000
+r_min = -r_max in every cell (both marginals are palindromic): max |r_max + r_min| = 3.44e-15 

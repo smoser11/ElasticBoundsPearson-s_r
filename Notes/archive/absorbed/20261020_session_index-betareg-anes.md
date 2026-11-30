@@ -13,17 +13,17 @@ It is **local only**: `Meetings/` is gitignored because the GitHub repository is
 
 | Step | Output | Location |
 |---|---|---|
-| Review of Cees's beta-regression memo and draft section; Wasserstein formulas for r_max / r_min | Numbers re-checked later | `Notes/20261030_Memo_checks.R` §2 (output `_output.txt`) |
-| t-test vs permutation test under tight bounds | Two-sided size near .05; one tail empty when r_max < critical r | `Notes/20261020_ttest_permutation_check.R` + `_output.txt` |
-| Asymmetric bounds without discreteness | Continuous examples (lognormal, exponential) | `Notes/20261020_continuous_bounds_examples.R` + `_output.txt` |
-| Novelty assessment and literature search | Memo to Cees, 20 Oct | `Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.md` (+ `.pdf`). Original is a Claude Docs page in Scott's claude.ai account, unchanged since revision 19 |
-| Shojima (2025) read in full | What our paper should say about it | `Notes/LitNotes_Shojima2024.md`; his examples and ordering counterexample in `Notes/20261030_Memo_checks.R` §3 |
-| Dual of Shojima's LP as bound "elasticity" | Closed-form dual prices, derivatives, kinks | `Notes/20261020_dual_elasticity_check.R` + `_output.txt` |
+| Review of Cees's beta-regression memo and draft section; Wasserstein formulas for r_max / r_min | Numbers re-checked later | `Notes/checks/20261030_multi_memo-checks.R` §2 (output `_output.txt`) |
+| t-test vs permutation test under tight bounds | Two-sided size near .05; one tail empty when r_max < critical r | `Notes/checks/20261020_infer_ttest-permutation.R` + `_output.txt` |
+| Asymmetric bounds without discreteness | Continuous examples (lognormal, exponential) | `Notes/checks/20261020_asym_continuous-examples.R` + `_output.txt` |
+| Novelty assessment and literature search | Memo to Cees, 20 Oct | `Notes/memos/20261020_lit_novelty-memo.md` (+ `.pdf`). Original is a Claude Docs page in Scott's claude.ai account, unchanged since revision 19 |
+| Shojima (2025) read in full | What our paper should say about it | `Notes/literature/20261020_lit_shojima-2025.md`; his examples and ordering counterexample in `Notes/checks/20261030_multi_memo-checks.R` §3 |
+| Dual of Shojima's LP as bound "elasticity" | Closed-form dual prices, derivatives, kinks | `Notes/checks/20261020_theory_dual-elasticity.R` + `_output.txt` |
 | References to Zotero and PDFs | 17 memo references added to #Cees (tag `ElasticBounds-memo-2026-10`); PDFs attached through UoN access; 22 PDFs copied | Zotero #Cees; `literature/` (gitignored, publisher copyright); helpers in `tools/zotero_pdf/` |
 | ANES trend re-analysis | B&G and K&M items, bounds per pair-year, decomposition into bounds vs position within bounds | `R/08_anes_pairs_bounds.R`, `R/09_anes_alignment_decomposition.R`, `output/data/anes_*.rds`, `output/figures/16_*`, `17_*`; data in `data/ANES/` (gitignored); K&M code as submodule `replication/reproduce_partisans_ssr` |
-| Approximate re-estimation of B&G Table 1A from the public ANES file | Close to, but not the same as, the published values; depends on time centring | `Notes/20261030_Memo_checks.R` §4 |
-| "Is there anything here?": how often bounds bind | BES median r* about .12; ANES wave-to-wave mechanical part small | `Notes/20261030_Memo_checks.R` §1 and the ANES section |
-| Factor-analysis direction | Ceiling-matrix diagnostic pilot; Grønneberg & Foldnes (2024) read | `R/10_fa_ceiling_diagnostic_pilot.R`, `output/data/fa_ceiling_pilot.rds`; checks §FA. Bernstein & Teng (1989) was read later: `Notes/LitNotes_20261119_FA_categorization.md` |
+| Approximate re-estimation of B&G Table 1A from the public ANES file | Close to, but not the same as, the published values; depends on time centring | `Notes/checks/20261030_multi_memo-checks.R` §4 |
+| "Is there anything here?": how often bounds bind | BES median r* about .12; ANES wave-to-wave mechanical part small | `Notes/checks/20261030_multi_memo-checks.R` §1 and the ANES section |
+| Factor-analysis direction | Ceiling-matrix diagnostic pilot; Grønneberg & Foldnes (2024) read | `R/10_fa_ceiling_diagnostic_pilot.R`, `output/data/fa_ceiling_pilot.rds`; checks §FA. Bernstein & Teng (1989) was read later: `Notes/literature/20261119_lit_fa-categorization.md` |
 
 ## Corrections made during the session
 1. **The first r_min function was wrong.** It used the wrong cut-points for the reversed item. This was caught by impossible values and fixed before any results were reported (`R/08`).

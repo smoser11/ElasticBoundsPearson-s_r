@@ -1,6 +1,6 @@
 # Claude session, 12 October – 29 November 2026: index of materials
 
-Scott's working session with Claude in the Claude Code desktop app, titled "Directory review: Notes and Meetings". It ran alongside the "Betareg analyses memo" session, whose index is `Notes/20261020_Claude_session_index.md`.
+Scott's working session with Claude in the Claude Code desktop app, titled "Directory review: Notes and Meetings". It ran alongside the "Betareg analyses memo" session, whose index is `Notes/sessions/20261020_session_index-betareg-anes.md`.
 
 This session covered:
 - reviewing Cees's September deliverables;
@@ -24,17 +24,17 @@ Materials were gathered into the repository on 29 November 2026.
 | Date | Step | Location |
 |---|---|---|
 | 12 Oct | Review of `Notes/` and `Meetings/`: Cees's beta-regression memo and draft section, variable list, email threads. Found that column D of the variable list is one row out of step from v38 to v126, and two reporting bugs in `R/06` (see below). | Transcript; Cees's files are `Notes/memo to Scott about betareg analyses.docx`, `Notes/determinants of shrinkage - beta regressions.docx`, `varnames and varlabels for min-max_r data.xlsx` |
-| 30 Oct | Summary and homework from the 23 October meeting | First draft `Notes/20261023_Meeting_Summary_Homework_Scott_Cees.md`; superseded by the memo below |
-| 30 Oct – 1 Nov | Memo to Cees on the 23 October meeting: summary, candidate footnotes, what `R/08`–`R/10` did, homework, decisions D1–D8, post-meeting notes, literature on decomposition and bounds | `Notes/20261030_Memo_Scott_Cees_Meeting20261031.qmd` (+ `.pdf`, `.docx`); earlier version `…Meeting20261023.qmd` (+ `.pdf`, `.docx`); bibliography `Notes/20261030_Memo_references.bib`, exported from Zotero with Better BibTeX |
-| 30 Oct – 1 Nov | Checks of the numbers in that memo that come from our own analyses: BES bounds, Wasserstein formulas, Shojima's examples, ANES replication and decomposition, factor-analysis pilot, PSD sweeps, margin standardisation | `Notes/20261030_Memo_checks.R` + `_output.txt`, pushed to GitHub in commit 88d844a |
+| 30 Oct | Summary and homework from the 23 October meeting | First draft `Notes/memos/20261023_plan_meeting-summary.md`; superseded by the memo below |
+| 30 Oct – 1 Nov | Memo to Cees on the 23 October meeting: summary, candidate footnotes, what `R/08`–`R/10` did, homework, decisions D1–D8, post-meeting notes, literature on decomposition and bounds | `Notes/memos/20261031_plan_memo-to-cees.qmd` (+ `.pdf`, `.docx`); earlier version `…Meeting20261023.qmd` (+ `.pdf`, `.docx`); bibliography `Notes/memos/20261031_plan_memo-to-cees.bib`, exported from Zotero with Better BibTeX |
+| 30 Oct – 1 Nov | Checks of the numbers in that memo that come from our own analyses: BES bounds, Wasserstein formulas, Shojima's examples, ANES replication and decomposition, factor-analysis pilot, PSD sweeps, margin standardisation | `Notes/checks/20261030_multi_memo-checks.R` + `_output.txt`, pushed to GitHub in commit 88d844a |
 | 30 Oct | 16 cited references added to Zotero #Cees, checked for duplicates, tagged `ElasticBounds-memo-2026-10-30` | Zotero |
-| 16 Nov | Cees's email of mid-November and the three papers he suggested: Miller & Stouthard (1975) and Eisinga et al. (1996) read; Van der Brug (2001) abstract only | PDFs in `literature/`; check of Miller & Stouthard's Tables V and XI in `Notes/20261116_MillerStouthard_check.R` + `_output.txt` |
-| 18 Nov | ANES moral-issue result re-examined with standard errors. It explains a small mechanical dip but does not overturn Kozlowski & Murphy; the 31 Oct memo overstated it. | `Notes/20261118_ANES_moral_check.R` + `_output.txt` |
-| 18 Nov | When the bounds move: exact small examples (shape, not only asymmetry) | `Notes/20261118_bounds_shape_examples.R` + `_output.txt` |
+| 16 Nov | Cees's email of mid-November and the three papers he suggested: Miller & Stouthard (1975) and Eisinga et al. (1996) read; Van der Brug (2001) abstract only | PDFs in `literature/`; check of Miller & Stouthard's Tables V and XI in `Notes/checks/20261116_trends_miller-stouthard.R` + `_output.txt` |
+| 18 Nov | ANES moral-issue result re-examined with standard errors. It explains a small mechanical dip but does not overturn Kozlowski & Murphy; the 31 Oct memo overstated it. | `Notes/checks/20261118_trends_anes-moral.R` + `_output.txt` |
+| 18 Nov | When the bounds move: exact small examples (shape, not only asymmetry) | `Notes/checks/20261118_asym_bounds-shape.R` + `_output.txt` |
 | 18 Nov | Cees's options memo of 11 Nov assessed. No R package exists yet; CRAN's GenOrd already computes the bound matrices. | `Notes/CvdE to SM - Options from discussion 27-10-20205.docx`; assessment in the transcript |
-| 18 Nov | Split rescaling (r/r_max) in the factor-analysis simulation | `Notes/20261118_FA_rescaling_check.R` + `_output.txt` |
-| 19 Nov | All rescalings from `R/06` plus polychorics compared in the factor-analysis simulation | `Notes/20261119_FA_transform_comparison.R` + `_output.txt` |
-| 19 Nov | Literature: Bernstein & Teng (1989), Grønneberg & Foldnes (2024), Carroll (1961), and the Davenport & El-Sanhurry (1991) abstract | `Notes/LitNotes_20261119_FA_categorization.md`; PDFs in `literature/` (Bernstein & Teng was read online and is not saved) |
+| 18 Nov | Split rescaling (r/r_max) in the factor-analysis simulation | `Notes/checks/20261118_matrix_fa-rescaling.R` + `_output.txt` |
+| 19 Nov | All rescalings from `R/06` plus polychorics compared in the factor-analysis simulation | `Notes/checks/20261119_matrix_fa-transforms.R` + `_output.txt` |
+| 19 Nov | Literature: Bernstein & Teng (1989), Grønneberg & Foldnes (2024), Carroll (1961), and the Davenport & El-Sanhurry (1991) abstract | `Notes/literature/20261119_lit_fa-categorization.md`; PDFs in `literature/` (Bernstein & Teng was read online and is not saved) |
 | 29 Nov | Archive: transcript export, drafts, memory snapshot, and copies in `literature/` of the nine PDFs read from Zotero | This note; the local folder above; `literature/` (gitignored) |
 
 ## Corrections made during the session

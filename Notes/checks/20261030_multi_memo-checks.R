@@ -1,13 +1,13 @@
-# 20261030_Memo_checks.R
+# 20261030_multi_memo-checks.R (formerly 20261030_Memo_checks.R)
 #
 # Recomputes the numbers from our own analyses that are quoted in the memo to Cees
-# (Notes/20261030_Memo_Scott_Cees_Meeting20261031.qmd), from the data and saved outputs
+# (Notes/memos/20261031_plan_memo-to-cees.qmd), from the data and saved outputs
 # in this repository. Numbers quoted from published work are NOT recomputed: we have no
 # access to other authors' data. The one exception is Shojima's (2025) bounds (section 3),
 # which depend only on the marginals printed in his tables. Section 4 re-estimates
 # Baldassarri & Gelman's model from the public ANES file, not from their own data.
 # Run from the repository root:
-#   Rscript Notes/20261030_Memo_checks.R > Notes/20261030_Memo_checks_output.txt 2>&1
+#   Rscript Notes/checks/20261030_multi_memo-checks.R > Notes/checks/20261030_multi_memo-checks_output.txt 2>&1
 #
 # Reads: R/data/raw/bes2019_pairs.dta, output/data/bes_bounds.rds,
 #        output/data/anes_pairs_bounds.rds, output/data/anes_item_marginals.rds,

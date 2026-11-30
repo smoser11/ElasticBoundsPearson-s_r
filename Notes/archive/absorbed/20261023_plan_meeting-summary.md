@@ -1,6 +1,6 @@
 # Meeting Summary: 23 October 2026 (Scott & Cees)
 
-About 110 minutes. It was our first working session since 7 July, and the main item was Scott's novelty memo of 15/20 October (`Notes/20261020_Memo_Scott_Cees_ElasticBounds_Novelty.md`). Transcripts: `Meetings/Voice 261023_133746_sd*.txt`.
+About 110 minutes. It was our first working session since 7 July, and the main item was Scott's novelty memo of 15/20 October (`Notes/memos/20261020_lit_novelty-memo.md`). Transcripts: `Meetings/Voice 261023_133746_sd*.txt`.
 
 ---
 

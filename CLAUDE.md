@@ -93,13 +93,19 @@ Everything below was explored at some point but is **not** part of the live pipe
 
 ### Manuscripts, notes, and historical material
 
-- `paper/` — manuscript sources, intentionally retained versioned drafts and build artifacts, render helpers, and `elastic_bounds_lit_review.docx` / `elastic_bounds_lit_review.pdf`.
-- `Notes/` — working research notes, meeting memos, supporting checks, and their useful PDF/DOCX outputs. `distribution_families_and_asymmetry.md` is the research note formerly named `ClaudeMD.md`, not an agent instructions file.
-- `Meetings/` — local, gitignored meeting transcripts. `Meetings/Claude_sessions/` holds exported Claude Code session transcripts (indexed in `Notes/<date>_Claude_session_index.md`).
+- `paper/` — manuscript sources, intentionally retained versioned drafts and build artifacts, render helpers, and Cees's draft documents (`Rough draft text CvdE v3.docx`, `Min-Max of r - New Introduction v2.*`, `Tables 1 and 2.*`). `references.bib` is copied from the master BibTeX library by the setup chunk of the current `.qmd` at render; a local copy of that library, `paper/scottAll*.bib`, is gitignored.
+- `Notes/` — the project's notes, consolidated into seven current documents at the top level (theory, BES audit, inference and simulation, matrices and factor analysis, mechanical vs substantive change, literature, project log); start at `Notes/INDEX.md`. File names follow `YYYYMMDD_strand_topic`. Every number in them is backed by a script in `Notes/checks/`; contested points are numbered in `consolidation/overlap-map.md` §10.
+  - `checks/` — R check scripts, each with its `_output.txt` (run from the repo root, as each script's header says).
+  - `memos/` — correspondence to Cees (the 15/20 Oct novelty memo; the 31 Oct memo).
+  - `literature/` — the two AI-generated literature reviews (not checked). The literature document's Appendix A indexes every cited work and PDF.
+  - `archive/` — everything the seven documents replaced: `2025_chatgpt/` (2025 conversations), `absorbed/` (2025–26 notes now merged; `absorbed/20260620_asym_distribution-families.md` is the research note formerly named `ClaudeMD.md`, not an agent instructions file), `superseded/` (older versions).
+  - Cees's own documents stay at the top level of `Notes/` under their original names.
+- `Meetings/` — local, gitignored meeting transcripts. `Meetings/Claude_sessions/` holds exported Claude Code session transcripts (indexed, with the meeting transcripts, in `Notes/20261130_plan_project-log.md` §6).
+- `literature/` — local, gitignored full-text PDFs (publisher copyright); catalogued in Appendix A of `Notes/20261130_lit_literature-review.md`.
 - `tools/` — helper scripts outside the analysis pipeline: `tools/zotero_pdf/` (DOI → Zotero import, attaching PDFs via Zotero's local API, Chrome snippets for UoN PDF access) and `tools/transcript_to_markdown.py` (readable version of a session export).
 - `old_papers/` — separate or historical papers and reference-only archives, not live analysis code.
   - `legacy_unique/` — unique files retained from the removed `ElasticBoundsPearson_s_r_GH/` nested copy, with their original relative paths. Includes historical code variants, bibliography snapshots, and rendered documents; do not treat these as current implementations.
-  - `notes_render_archive/` — older consolidated-analysis HTML, its supporting `_files/` assets, and generated LaTeX moved out of `Notes/`. Keep the HTML and assets together so relative links work. Sources and the PDF remain in `Notes/`; disposable `.aux`, `.log`, and `.toc` files were removed.
+  - `notes_render_archive/` — older consolidated-analysis HTML, its supporting `_files/` assets, and generated LaTeX moved out of `Notes/`. Keep the HTML and assets together so relative links work. Its source is now `Notes/archive/absorbed/20250821_theory_consolidated-analysis.qmd` (content merged into the theory and matrices documents); the older Markdown version and the PDF are in `Notes/archive/superseded/`. Disposable `.aux`, `.log`, and `.toc` files were removed.
 - The nested `old_papers/ElasticBoundsPearson_s_r_GH/` copy was pruned after byte-for-byte duplicate checks; unique non-metadata material was preserved in `legacy_unique/`.
 - Empty legacy directories `R/analysis/`, `R/examples/`, `docs/`, `scripts/`, and `test_files/` were removed. The live pipeline remains directly under `R/`, not in those former locations.
 - The duplicate `R/02c_mc_sampling_polytope_margin_fixed.R` was removed; use `R/02c_mc_sampling_margin_fixed_polytope.R`.

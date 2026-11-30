@@ -1,11 +1,11 @@
-# 20261118_bounds_shape_examples.R
+# 20261118_asym_bounds-shape.R (formerly 20261118_bounds_shape_examples.R)
 #
 # When do the bounds of r move? Exact bounds for small three-category examples,
 # to check the condition "for the floor/ceiling to change, the marginals must become
 # more (less) asymmetric". Scores 1, 2, 3 for both items.
 #
 # Run from the repository root:
-#   Rscript Notes/20261118_bounds_shape_examples.R > Notes/20261118_bounds_shape_examples_output.txt 2>&1
+#   Rscript Notes/checks/20261118_asym_bounds-shape.R > Notes/checks/20261118_asym_bounds-shape_output.txt 2>&1
 
 rmax_from_props <- function(sx, px, sy, py) {
   cx <- cumsum(px); cy <- cumsum(py); cx[length(cx)] <- 1; cy[length(cy)] <- 1

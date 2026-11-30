@@ -1,4 +1,4 @@
-# 20261118_FA_rescaling_check.R
+# 20261118_matrix_fa-rescaling.R (formerly 20261118_FA_rescaling_check.R)
 #
 # Tests the central claim of Cees's Option 1 (memo of 11 Nov 2026): that correcting each
 # correlation for its bound (r / r_max if r >= 0, r / |r_min| otherwise) "would eliminate
@@ -8,7 +8,7 @@
 # with fewer replications.
 #
 # Run from the repository root:
-#   Rscript Notes/20261118_FA_rescaling_check.R > Notes/20261118_FA_rescaling_check_output.txt 2>&1
+#   Rscript Notes/checks/20261118_matrix_fa-rescaling.R > Notes/checks/20261118_matrix_fa-rescaling_output.txt 2>&1
 
 suppressMessages(library(data.table))
 set.seed(20261118)

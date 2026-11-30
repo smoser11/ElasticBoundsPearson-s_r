@@ -15,8 +15,9 @@ output/
   data/                         Computed results (.rds)
   figures/                      Generated manuscript figures (.pdf)
 paper/                          Current manuscript, earlier drafts, render helpers,
-                                and elastic_bounds_lit_review.{docx,pdf}
-Notes/                          Research notes, meeting memos, and supporting checks
+                                and Cees's draft documents
+Notes/                          Seven consolidated research documents; start at Notes/INDEX.md
+  checks/  memos/  literature/  archive/
 Meetings/                       Local meeting and Claude-session transcripts (gitignored)
 literature/                     Full-text reference PDFs (gitignored; publisher copyright)
 data/ANES/                      Local ANES input data (gitignored)

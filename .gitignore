@@ -18,3 +18,5 @@
 /literature
 # ANES data (terms of use prohibit redistribution) - kept locally
 /data/ANES
+# Local copy of the master BibTeX library (kept out of the public repo)
+/paper/scottAll*.bib

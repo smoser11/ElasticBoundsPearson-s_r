@@ -1,4 +1,4 @@
-# 20261119_FA_transform_comparison.R
+# 20261119_matrix_fa-transforms.R (formerly 20261119_FA_transform_comparison.R)
 #
 # Compares every rescaling of Pearson's r in R/06_correlation_adjustment.R, plus
 # polychoric correlations as a benchmark, in the factor-analysis simulation design of
@@ -21,7 +21,7 @@
 #     (lambda^2 within a factor, lambda^2 * phi across factors).
 #
 # Run from the repository root:
-#   Rscript Notes/20261119_FA_transform_comparison.R > Notes/20261119_FA_transform_comparison_output.txt 2>&1
+#   Rscript Notes/checks/20261119_matrix_fa-transforms.R > Notes/checks/20261119_matrix_fa-transforms_output.txt 2>&1
 
 suppressMessages({library(data.table); library(psych)})
 set.seed(20261119)

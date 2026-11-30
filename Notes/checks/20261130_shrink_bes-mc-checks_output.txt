@@ -1,0 +1,86 @@
+
+==============================
+ 1. BES: C1 and C2 descriptives (compare Cees's memo of 9 Sep 2026) 
+==============================
+pairs: 7503  (123 items give 123 x 122 / 2 = 7503 pairs)
+C1: min 0.516  5% 0.764  median 0.898  mean 0.885  SD 0.060  95% 0.954  max 0.991 
+C1 formula check: max |C1 - (|r_min| + r_max)/2| = 0 
+C2: min 0.268  median 0.807  max 0.982 
+C2 formula check: max |C2 - (r_min^2 + r_max^2)/2| = 0 
+r_max: median 0.902  min 0.257 | r_min: median -0.903  max -0.315 
+pairs reaching r_max = 1: 0  | reaching r_min = -1: 0 
+
+==============================
+ 2. BES: which bound is tighter 
+==============================
+share with |r_min| > r_max: 0.497  | share with r_max > |r_min|: 0.503 
+median | |r_min| - r_max |: 0.028  90th percentile: 0.124 
+
+==============================
+ 3. BES: C1 against skew and entropy 
+==============================
+cor(C1, s1^2 + s2^2) = -0.832 
+cor(C1, |s1 - s2|)   = -0.625 
+cor(C1, mean entropy H_mean) = 0.620  (Spearman 0.696 )
+cor(|r_min| - r_max, H_mean) = 0.012 
+
+==============================
+ 4. BES: number of categories 
+==============================
+    K2
+K1      4    5    7   11
+  4   210  738   46  760
+  5   375 1378   93 1588
+  7    17   66    3   62
+  11  206  850   76 1035
+   K_label C1.n C1.median
+1    11×11 1035 0.9316394
+2     11×4  206 0.8993092
+3     11×5  850 0.9228381
+4     11×7   76 0.9280837
+5     4×11  760 0.8823035
+6      4×4  210 0.8430119
+7      4×5  738 0.8638980
+8      4×7   46 0.8677203
+9     5×11 1588 0.9090297
+10     5×4  375 0.8698960
+11     5×5 1378 0.8906823
+12     5×7   93 0.8962141
+13    7×11   62 0.9189996
+14     7×4   17 0.8886755
+15     7×5   66 0.9186039
+16     7×7    3 0.8174107
+
+==============================
+ 5. BES: the 'spur' (high r_max, weak r_min) 
+==============================
+pairs with r_max > .8 and r_min > -.5: 18 | with r_min > -.3: 0 
+
+==============================
+ 6. Monte Carlo (mc_bounds.rds): C1 by number of categories, square pairs 
+==============================
+K =  3: n =   4000  5% 0.649  median 0.822  95% 0.917  share > .9 0.091
+K =  4: n =   4000  5% 0.790  median 0.897  95% 0.943  share > .9 0.464
+K =  5: n =   4000  5% 0.869  median 0.930  95% 0.959  share > .9 0.827
+K =  6: n =   4000  5% 0.900  median 0.950  95% 0.970  share > .9 0.951
+K =  7: n =   4000  5% 0.919  median 0.962  95% 0.977  share > .9 0.977
+K =  9: n =   4000  5% 0.934  median 0.975  95% 0.985  share > .9 0.991
+K = 10: n =   4000  5% 0.941  median 0.980  95% 0.987  share > .9 0.991
+K = 11: n =   4000  5% 0.945  median 0.983  95% 0.989  share > .9 0.995
+MC share with |r_min| > r_max: 0.495  (rows: 256000 )
+MC K values: 3, 4, 5, 6, 7, 9, 10, 11 
+
+==============================
+ 7. Rescaling in BES: split rescaling (r / r_max or r / |r_min|) vs raw r 
+==============================
+median |r* - r| = 0.011  95th percentile 0.044  max 0.249 
+median |r| = 0.106  median |r*| = 0.119 
+
+==============================
+ 8. Permutation null in BES (R/07): theoretical vs simulated SD of r 
+==============================
+theory SD = 1/sqrt(N - 1): max |N-based formula - stored theory SD| = 0 
+simulated vs theory SD: median relative difference 0.0151  max 0.0823 
+simulated permutation mean: max |mean| = 0.0028 
+BES N per pair: min 588  median 2262  max 3883 
+share of pairs with |z_raw| > 1.96: 0.782 
