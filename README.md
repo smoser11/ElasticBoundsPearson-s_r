@@ -9,29 +9,33 @@ variables, with implications for effect sizes, comparability, and inference.
 ```text
 ElasticBoundsPearson-s_r.Rproj    RStudio project; run analyses from this root
 R/                              Live numbered analysis scripts
-  data/raw/                     BES 2019 input data
+  checks/                       Scripts that back the numbers in Notes/ (not the pipeline)
   _archive/                     Superseded code, demos, and prototypes
+data/                           All raw input data
+  BES/                          BES 2019 pairs data and its variable list
+  ANES/                         Local ANES input data (gitignored)
 output/
   data/                         Computed results (.rds)
   figures/                      Generated manuscript figures (.pdf)
-paper/                          Current manuscript, earlier drafts, render helpers,
-                                and elastic_bounds_lit_review.{docx,pdf}
-Notes/                          Research notes, meeting memos, and supporting checks
+paper/                          Current manuscript (v7), earlier drafts, render helpers,
+                                and Cees's draft documents
+Notes/                          Current research notes; start at Notes/INDEX.md
+correspondence/                 Memos to Cees
+archive/                        Everything no longer current (old notes, AI reviews, old papers)
+  old_papers/                   Historical and separate papers
+    legacy_unique/              Unique material preserved from the old nested copy
+    notes_render_archive/       Older Notes HTML, its assets, and generated LaTeX
 Meetings/                       Local meeting and Claude-session transcripts (gitignored)
 literature/                     Full-text reference PDFs (gitignored; publisher copyright)
-data/ANES/                      Local ANES input data (gitignored)
 replication/                    External replication code (Git submodule)
 tools/                          Helper scripts (Zotero/PDF import, transcript export)
-old_papers/                     Historical and separate papers
-  legacy_unique/                Unique material preserved from the old nested copy
-  notes_render_archive/         Older Notes HTML, its assets, and generated LaTeX
 AGENTS.md / CLAUDE.md            Detailed guidance for coding assistants
 ```
 
 The live pipeline is directly under `R/`, not `R/analysis/`. Empty legacy
-directories and the nested `old_papers/ElasticBoundsPearson_s_r_GH/` copy have
+directories and the nested `ElasticBoundsPearson_s_r_GH/` copy have
 been removed. Exact duplicates were pruned; unique historical material was
-preserved in `old_papers/legacy_unique/`. These archives are reference-only.
+preserved in `archive/old_papers/legacy_unique/`. These archives are reference-only.
 Earlier manuscript versions and their intentionally retained build artifacts
 remain in `paper/`.
 
@@ -67,7 +71,7 @@ source("R/00_run_pipeline.R")
 | `07_permutation_zscore.R` | Closed-form and simulated permutation-null z-scores |
 
 The master script runs stages 01–07 in order, using
-`R/data/raw/bes2019_pairs.dta` and writing results to the top-level `output/`.
+`data/BES/bes2019_pairs.dta` and writing results to the top-level `output/`.
 Individual stages can also be run directly; stages that read earlier results
 require those outputs first. For example:
 
@@ -100,15 +104,15 @@ git submodule update --init --recursive
 
 ## Current manuscript
 
-The live manuscript is **`paper/ElasticBounds-r_v6b.qmd`**. It includes
+The live manuscript is **`paper/ElasticBounds-r_v7.qmd`**. It includes
 pre-generated figures from `output/figures/` rather than rerunning the analysis
 pipeline during rendering. Regenerate the relevant analysis outputs first.
 
 With Quarto installed, render from the project root:
 
 ```bash
-quarto render paper/ElasticBounds-r_v6b.qmd --to pdf
-quarto render paper/ElasticBounds-r_v6b.qmd --to docx
+quarto render paper/ElasticBounds-r_v7.qmd --to pdf
+quarto render paper/ElasticBounds-r_v7.qmd --to docx
 ```
 
 Rendering requires an R/knitr environment; PDF output also requires a LaTeX

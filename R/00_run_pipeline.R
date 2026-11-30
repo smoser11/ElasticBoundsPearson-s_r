@@ -49,7 +49,7 @@
 # (each one redefines whatever helper functions it needs, by design, so you
 # can read/run/edit any single stage without chasing dependencies across
 # files). Running this master script just runs all seven in the right order
-# and regenerates everything the manuscript (paper/ElasticBounds-r_v6b.qmd)
+# and regenerates everything the manuscript (paper/ElasticBounds-r_v7.qmd)
 # pulls in via knitr::include_graphics().
 #
 # NOT included in this auto-run sequence:

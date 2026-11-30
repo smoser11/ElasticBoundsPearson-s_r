@@ -1,15 +1,15 @@
-# 20261030_Memo_checks.R
+# 20261030_multi_memo-checks.R (formerly 20261030_Memo_checks.R)
 #
 # Recomputes the numbers from our own analyses that are quoted in the memo to Cees
-# (Notes/20261030_Memo_Scott_Cees_Meeting20261031.qmd), from the data and saved outputs
+# (correspondence/20261031_plan_memo-to-cees.qmd), from the data and saved outputs
 # in this repository. Numbers quoted from published work are NOT recomputed: we have no
 # access to other authors' data. The one exception is Shojima's (2025) bounds (section 3),
 # which depend only on the marginals printed in his tables. Section 4 re-estimates
 # Baldassarri & Gelman's model from the public ANES file, not from their own data.
 # Run from the repository root:
-#   Rscript Notes/20261030_Memo_checks.R > Notes/20261030_Memo_checks_output.txt 2>&1
+#   Rscript R/checks/20261030_multi_memo-checks.R > R/checks/20261030_multi_memo-checks_output.txt 2>&1
 #
-# Reads: R/data/raw/bes2019_pairs.dta, output/data/bes_bounds.rds,
+# Reads: data/BES/bes2019_pairs.dta, output/data/bes_bounds.rds,
 #        output/data/anes_pairs_bounds.rds, output/data/anes_item_marginals.rds,
 #        output/data/anes_alignment_decomposition.rds, output/data/fa_ceiling_pilot.rds,
 #        output/data/adjustment_psd_synthetic.rds, output/data/adjustment_psd_bes_real.rds
@@ -36,7 +36,7 @@ r_of_table <- function(P, wa, wb) {
 # ---------------------------------------------------------------------------
 section("1. BES: how far correlations are from their ceilings (memo 4.1)")
 b <- readRDS("output/data/bes_bounds.rds")
-d <- read_dta("R/data/raw/bes2019_pairs.dta")
+d <- read_dta("data/BES/bes2019_pairs.dta")
 stopifnot(nrow(b) == nrow(d), all(b$pair_id == seq_len(nrow(d))))
 rstar <- ifelse(b$r_obs >= 0, b$r_obs / b$r_max, b$r_obs / abs(b$r_min))
 cat(sprintf("pairs: %d\nmedian |r| = %.3f\nmedian r_max = %.3f\nmedian |r*| (r over the bound on its own side) = %.3f\nshare of pairs with |r*| > .5 = %.3f\n",

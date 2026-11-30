@@ -1,7 +1,7 @@
-# 20261020_dual_elasticity_check.R
+# 20261020_theory_dual-elasticity.R (formerly 20261020_dual_elasticity_check.R)
 #
 # The LP dual of the r_max problem as "elasticity" of the bounds (Shojima 2025, Sect. 4;
-# see Notes/LitNotes_Shojima2024.md). Checks, on Shojima's Table 3 example:
+# see archive/absorbed/20261020_lit_shojima-2025.md). Checks, on Shojima's Table 3 example:
 #   1. closed form for the dual price differences:
 #        alpha_{r+1} - alpha_r = (w_{r+1} - w_r) * v*(A_r),
 #      v*(A_r) = item B's score at item A's cumulative cut-point A_r
@@ -13,7 +13,7 @@
 # Recreated on 29 Nov 2026 (R port of the Python check run on 20 Oct 2026).
 #
 # Run from the repository root:
-#   Rscript Notes/20261020_dual_elasticity_check.R > Notes/20261020_dual_elasticity_check_output.txt 2>&1
+#   Rscript R/checks/20261020_theory_dual-elasticity.R > R/checks/20261020_theory_dual-elasticity_output.txt 2>&1
 
 rmax_from_props <- function(sx, px, sy, py) {
   cx <- cumsum(px); cy <- cumsum(py); cx[length(cx)] <- 1; cy[length(cy)] <- 1

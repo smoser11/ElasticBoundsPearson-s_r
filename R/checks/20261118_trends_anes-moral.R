@@ -1,4 +1,4 @@
-# 20261118_ANES_moral_check.R
+# 20261118_trends_anes-moral.R (formerly 20261118_ANES_moral_check.R)
 #
 # A closer look at the ANES moral-issue alignment result (memo of 31 Oct, Section 4.3).
 # Uses our own estimates from the public ANES Cumulative Data File (output of
@@ -10,7 +10,7 @@
 # positive, so r* = r / r_max throughout (no r_min needed in this domain).
 #
 # Run from the repository root:
-#   Rscript Notes/20261118_ANES_moral_check.R > Notes/20261118_ANES_moral_check_output.txt 2>&1
+#   Rscript R/checks/20261118_trends_anes-moral.R > R/checks/20261118_trends_anes-moral_output.txt 2>&1
 
 suppressMessages({library(data.table); library(lme4)})
 options(width = 130)

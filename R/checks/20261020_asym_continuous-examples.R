@@ -1,4 +1,4 @@
-# 20261020_continuous_bounds_examples.R
+# 20261020_asym_continuous-examples.R (formerly 20261020_continuous_bounds_examples.R)
 #
 # Asymmetric bounds are not caused by discreteness: continuous examples.
 # Supports the "Asymmetry is not caused by discreteness" paragraph in the 20 Oct 2026
@@ -6,7 +6,7 @@
 # Bounds via the comonotone / countermonotone coupling on a fine quantile grid.
 #
 # Run from the repository root:
-#   Rscript Notes/20261020_continuous_bounds_examples.R > Notes/20261020_continuous_bounds_examples_output.txt 2>&1
+#   Rscript R/checks/20261020_asym_continuous-examples.R > R/checks/20261020_asym_continuous-examples_output.txt 2>&1
 
 u  <- (1:200000 - .5) / 200000
 ln <- qlnorm(u); ex <- qexp(u); nr <- qnorm(u)
