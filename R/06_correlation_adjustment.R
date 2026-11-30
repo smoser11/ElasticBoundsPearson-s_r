@@ -100,7 +100,7 @@
 #      synthetic sweep actually materialize on real survey data.
 #
 # Reads:
-#   R/data/raw/bes2019_pairs.dta
+#   data/BES/bes2019_pairs.dta
 #
 # Writes:
 #   output/data/bes_tau_bounds.rds         -- per-pair r_min/r_max/tau_min/
@@ -295,7 +295,7 @@ get_counts <- function(row, var_prefix, n_cats) {
 # =============================================================================
 
 cat("Loading BES data...\n")
-bes_path <- "R/data/raw/bes2019_pairs.dta"
+bes_path <- "data/BES/bes2019_pairs.dta"
 bes <- read_dta(bes_path)
 n_pairs <- nrow(bes)
 cat("Loaded", n_pairs, "pairs\n")

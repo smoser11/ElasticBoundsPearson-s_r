@@ -21,7 +21,7 @@
 #     (lambda^2 within a factor, lambda^2 * phi across factors).
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261119_matrix_fa-transforms.R > Notes/checks/20261119_matrix_fa-transforms_output.txt 2>&1
+#   Rscript R/checks/20261119_matrix_fa-transforms.R > R/checks/20261119_matrix_fa-transforms_output.txt 2>&1
 
 suppressMessages({library(data.table); library(psych)})
 set.seed(20261119)

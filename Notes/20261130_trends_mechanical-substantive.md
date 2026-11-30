@@ -11,8 +11,8 @@
 **Citations.**
 
 - [Code] cites a source note; the codes are listed in §9.
-- (memo checks §n) cites `checks/20261030_multi_memo-checks.R`.
-- (moral check) cites `checks/20261118_trends_anes-moral.R`, and (M&S check) cites `checks/20261116_trends_miller-stouthard.R`.
+- (memo checks §n) cites `R/checks/20261030_multi_memo-checks.R`.
+- (moral check) cites `R/checks/20261118_trends_anes-moral.R`, and (M&S check) cites `R/checks/20261116_trends_miller-stouthard.R`.
 - ANES numbers are our own estimates from the public ANES Cumulative Data File (Feb 2026 release). They are approximate re-estimates, **not** reproductions of the published analyses.
 - **⚠ C*n*** marks a contested point; both sides are given, and it is left open.
 
@@ -197,8 +197,8 @@ The LP dual gives how much each category's shift moves r_max [Theory §3.5]. Whe
 
 **Check scripts and analysis:**
 
-- `checks/20261030_multi_memo-checks` (§1, §4, §5, §8);
-- `checks/20261116_trends_miller-stouthard`;
-- `checks/20261118_trends_anes-moral`;
+- `R/checks/20261030_multi_memo-checks` (§1, §4, §5, §8);
+- `R/checks/20261116_trends_miller-stouthard`;
+- `R/checks/20261118_trends_anes-moral`;
 - `R/08_anes_pairs_bounds.R`, `R/09_anes_alignment_decomposition.R`;
 - `output/data/anes_*.rds`; Figures 16–17.

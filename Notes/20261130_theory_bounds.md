@@ -5,10 +5,10 @@
 **How to read the citations.**
 
 - **[Source code, §]** refers to one of our own notes; the codes are listed in §7.
-- **(checks §n)** refers to `checks/20261130_theory_consolidated-checks.R`. Its saved output is `…_output.txt`, and it recomputes every number stated here that isn't checked elsewhere.
+- **(checks §n)** refers to `R/checks/20261130_theory_consolidated-checks.R`. Its saved output is `…_output.txt`, and it recomputes every number stated here that isn't checked elsewhere.
 - **Other check scripts** are named in full.
 - **Published works** are cited by Better BibTeX key, with pages only where a note records reading them. Works not yet read are marked so.
-- **Contested points** are marked **⚠ C*n***, after the numbering in `consolidation/overlap-map.md` §10. Both sides are given, and they are left open.
+- **Contested points** are marked **⚠ C*n***, after the numbering in `20261130_multi_contested-points.md`. Both sides are given, and they are left open.
 
 ---
 
@@ -59,7 +59,7 @@ In the same 4,944 pairs it gives exactly the r_min found by sorting (largest dif
 Shojima [@shoj25-maximal] poses the problem as a linear programme, Hitchcock's transportation problem [@shoj25-maximal, §2.1, pp. 510–511]:
 
 - His **north-west corner rule** gives r_max and his **south-west corner rule** gives r_min [@shoj25-maximal, §3.1, pp. 512–513]. These are exactly our same-order and opposite-order sorts [SN].
-- **Reproduced from his printed marginals:** .858 / −.845 for his Table 3 [@shoj25-maximal, pp. 513, 518] and .795 / −.767 for his Table 1 [@shoj25-maximal, pp. 508–509] (`checks/20261030_multi_memo-checks`, §3).
+- **Reproduced from his printed marginals:** .858 / −.845 for his Table 3 [@shoj25-maximal, pp. 513, 518] and .795 / −.767 for his Table 1 [@shoj25-maximal, pp. 508–509] (`R/checks/20261030_multi_memo-checks`, §3).
 - **Further properties** he states [SN]:
   - the optimal table has at most R + C − 1 non-empty cells, forming a spanning tree;
   - empty categories are a "degenerate" case [@shoj25-maximal, §4.3, p. 517];
@@ -70,7 +70,7 @@ Shojima [@shoj25-maximal] poses the problem as a linear programme, Hitchcock's t
 
 - Shojima fixes the scores at 1, …, R [@shoj25-maximal, p. 506].
 - His optimality proof (Appendix 5, p. 526) shows complementary slackness but not dual feasibility, and never uses the order of the scores [SN; OM, footnote 3].
-- Counterexample: with item-A scores 1, 3, 2 in his Table 3, the north-west corner table gives r = −.017, but the true maximum is .878 (`checks/20261030_multi_memo-checks`, §3).
+- Counterexample: with item-A scores 1, 3, 2 in his Table 3, the north-west corner table gives r = −.017, but the true maximum is .878 (`R/checks/20261030_multi_memo-checks`, §3).
 - The corner rules are optimal for "Monge" cost matrices [SN, citing Hoffman (1963), which is not in the master bib and not yet read]. Our rearrangement proof shows where the ordering is needed [SN].
 
 ### 2.4 Signs of the bounds
@@ -146,18 +146,18 @@ Write Z_X and Z_Y for the standardized variables, and −Z_Y for Y reversed. For
 
 $$r_{\max}=1-\tfrac12W_2^2(Z_X,Z_Y),\qquad r_{\min}=-1+\tfrac12W_2^2(Z_X,-Z_Y).$$
 
-- **Check:** across all 7,503 BES pairs these match the sorted bounds to within 1.7 × 10⁻¹³ (`checks/20261030_multi_memo-checks`, §2).
+- **Check:** across all 7,503 BES pairs these match the sorted bounds to within 1.7 × 10⁻¹³ (`R/checks/20261030_multi_memo-checks`, §2).
 
 **What follows [NM; OM]:**
 
 - **Shape, not location or scale.** r is unchanged by shifting or rescaling either variable, so differences in means or SDs cannot matter in themselves. The shapes of the two standardized marginals are what count.
 - **r_max falls when the two items have different shapes.**
-- **r_min moves towards 0 when X differs from the mirror image of Y,** which happens when the two items have similar shapes, e.g. both skewed the same way. Example: two identical items with p = (.6, .3, .1) have r_max = 1 but r_min = −.556 (`checks/20261030_multi_memo-checks`, §2).
+- **r_min moves towards 0 when X differs from the mirror image of Y,** which happens when the two items have similar shapes, e.g. both skewed the same way. Example: two identical items with p = (.6, .3, .1) have r_max = 1 but r_min = −.556 (`R/checks/20261030_multi_memo-checks`, §2).
 - **Known decomposition.** The squared Wasserstein distance splits into location, size and shape parts, and the correlation of the two quantile functions in that split is exactly r_max. The novelty memo credits this to Irpino & Romano and Verde & Irpino, secondhand; see `irpi14-dynamic` (not yet read) [NM].
 
 ### 3.5 How the bounds move when the marginals shift (the dual)
 
-The LP dual of the r_max problem prices each cut-point [SN; `checks/20261020_theory_dual-elasticity`].
+The LP dual of the r_max problem prices each cut-point [SN; `R/checks/20261020_theory_dual-elasticity`].
 
 - **Shadow prices.** Moving probability mass from category r to r + 1 of item A changes the maximal cross-moment by α_{r+1} − α_r = (w_{r+1} − w_r) · v\*(A_r). Here w are A's scores, A_r is A's cumulative proportion up to category r, and v\*(A_r) is item B's score at that quantile. In the note's words, "the shadow price of a cut-point is the other item's score at that cut-point". The formula matches Shojima's printed duals for his Table 3: α = (−4, −3, 0) and β = (5, 7, 9, 12, 15).
 - **Derivative.** A derivative of r_max with respect to moving mass between neighbouring categories matches finite differences. In Shojima's Table 3, moving one percentage point of responses from A1 to A2 changes r_max by −.0073 and r_min by +.0062.
@@ -201,7 +201,7 @@ The LP dual of the r_max problem prices each cut-point [SN; `checks/20261020_the
 
 ### 4.2 Asymmetry does not need discreteness
 
-The same asymmetry appears with continuous marginals [NM; `checks/20261020_asym_continuous-examples`]:
+The same asymmetry appears with continuous marginals [NM; `R/checks/20261020_asym_continuous-examples`]:
 
 - two identical lognormals: r_max = 1, r_min = −.369;
 - two identical exponentials: r_min = 1 − π²/6 = −.645;
@@ -217,10 +217,10 @@ The driver is shape, chiefly skew. Discreteness makes the problem nearly univers
 - **Coin flip (Mar 2026).** In BES the sign of |r_min| − r_max splits 50.0% / 50.0% (50.2% in the Monte Carlo), and "the direction of asymmetry is essentially unpredictable from univariate marginal properties" [VM].
 - **Direction of skew (Oct 2026).** What matters is the *relative direction* of the two skews: two identically right-skewed items have r_max = 1 > |r_min| [NM].
   - In BES, |r_min| − r_max correlates .937 with −s₁s₂, minus the product of the two items' skews.
-  - The sign of the asymmetry matches the sign of that product in 83.1% of pairs, and in 96.2% where |s₁s₂| > .1 (`checks/20261030_multi_memo-checks`, §2; [NM; OM]).
+  - The sign of the asymmetry matches the sign of that product in 83.1% of pairs, and in 96.2% where |s₁s₂| > .1 (`R/checks/20261030_multi_memo-checks`, §2; [NM; OM]).
   - The rule is a textbook point for two-category items: McNemar (1969, pp. 186–187), via a secondary source, and Wylie (1976), from the abstract [NM].
 
-**Small exact examples** (three categories, scores 1–3; `checks/20261118_asym_bounds-shape`):
+**Small exact examples** (three categories, scores 1–3; `R/checks/20261118_asym_bounds-shape`):
 
 | Marginals | r_min | r_max |
 |---|---|---|
@@ -327,8 +327,8 @@ Codes used above, and where each source is now.
 
 **Check scripts:**
 
-- `checks/20261130_theory_consolidated-checks` (all numbers here not checked elsewhere);
-- `checks/20261030_multi_memo-checks`;
-- `checks/20261020_asym_continuous-examples`;
-- `checks/20261118_asym_bounds-shape`;
-- `checks/20261020_theory_dual-elasticity`.
+- `R/checks/20261130_theory_consolidated-checks` (all numbers here not checked elsewhere);
+- `R/checks/20261030_multi_memo-checks`;
+- `R/checks/20261020_asym_continuous-examples`;
+- `R/checks/20261118_asym_bounds-shape`;
+- `R/checks/20261020_theory_dual-elasticity`.

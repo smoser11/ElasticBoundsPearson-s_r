@@ -6,7 +6,7 @@
 # Bounds via the comonotone / countermonotone coupling on a fine quantile grid.
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261020_asym_continuous-examples.R > Notes/checks/20261020_asym_continuous-examples_output.txt 2>&1
+#   Rscript R/checks/20261020_asym_continuous-examples.R > R/checks/20261020_asym_continuous-examples_output.txt 2>&1
 
 u  <- (1:200000 - .5) / 200000
 ln <- qlnorm(u); ex <- qexp(u); nr <- qnorm(u)

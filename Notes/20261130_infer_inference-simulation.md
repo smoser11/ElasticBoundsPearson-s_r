@@ -14,8 +14,8 @@ Theory is cited as **[Theory §n]** (`20261130_theory_bounds.md`), and the BES a
 **Citations.**
 
 - [Code] cites a source note; the codes are listed in §8.
-- (checks §n) cites `checks/20261130_shrink_bes-mc-checks.R`.
-- (t-test check) cites `checks/20261020_infer_ttest-permutation.R` and its output.
+- (checks §n) cites `R/checks/20261130_shrink_bes-mc-checks.R`.
+- (t-test check) cites `R/checks/20261020_infer_ttest-permutation.R` and its output.
 - Literature is cited by Better BibTeX key.
 
 ---
@@ -171,4 +171,4 @@ Its claim that the widest range comes from "nearly uniform marginal distribution
 | CR | `archive/ai_reviews/20260429_lit_ai-review-consensus.docx` | Archived (AI-generated, not checked) |
 | FO | `Meetings/Final Improved Response- Structured Paper Outline.md` (local only) | Unchanged |
 
-**Check scripts:** `checks/20261020_infer_ttest-permutation` and `checks/20261130_shrink_bes-mc-checks`.
+**Check scripts:** `R/checks/20261020_infer_ttest-permutation` and `R/checks/20261130_shrink_bes-mc-checks`.

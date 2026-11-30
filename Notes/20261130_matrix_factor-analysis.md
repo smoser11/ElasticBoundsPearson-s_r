@@ -11,9 +11,9 @@
 **Citations.**
 
 - [Code] cites a source note; the codes are listed in §9.
-- (memo checks §n) cites `checks/20261030_multi_memo-checks.R`.
-- (rescaling check) cites `checks/20261118_matrix_fa-rescaling.R`, and (transforms check) cites `checks/20261119_matrix_fa-transforms.R`.
-- (pairwise check) cites `checks/20261130_matrix_pairwise-psd.R`.
+- (memo checks §n) cites `R/checks/20261030_multi_memo-checks.R`.
+- (rescaling check) cites `R/checks/20261118_matrix_fa-rescaling.R`, and (transforms check) cites `R/checks/20261119_matrix_fa-transforms.R`.
+- (pairwise check) cites `R/checks/20261130_matrix_pairwise-psd.R`.
 - Theory is cited as **[Theory §n]** (`20261130_theory_bounds.md`).
 - **⚠ C7** marks a contested point; both sides are given, and it is left open.
 
@@ -192,9 +192,9 @@ This matters here because the BES marginals and correlations are pairwise-comple
 
 **Check scripts:**
 
-- `checks/20261030_multi_memo-checks` (§6, §7);
-- `checks/20261118_matrix_fa-rescaling`;
-- `checks/20261119_matrix_fa-transforms`;
-- `checks/20261130_matrix_pairwise-psd` (new);
+- `R/checks/20261030_multi_memo-checks` (§6, §7);
+- `R/checks/20261118_matrix_fa-rescaling`;
+- `R/checks/20261119_matrix_fa-transforms`;
+- `R/checks/20261130_matrix_pairwise-psd` (new);
 - `R/06_correlation_adjustment.R`;
 - `R/10_fa_ceiling_diagnostic_pilot.R`.

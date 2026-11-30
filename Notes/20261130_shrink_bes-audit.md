@@ -13,23 +13,23 @@ The theory behind it is in `20261130_theory_bounds.md`, cited here as **[Theory 
 **Citations.**
 
 - [Code] cites a source note; the codes are listed in §9.
-- (checks §n) cites `checks/20261130_shrink_bes-mc-checks.R`, which recomputes every BES and Monte Carlo number here from the pipeline's saved outputs.
-- (memo checks §n) cites `checks/20261030_multi_memo-checks.R`.
+- (checks §n) cites `R/checks/20261130_shrink_bes-mc-checks.R`, which recomputes every BES and Monte Carlo number here from the pipeline's saved outputs.
+- (memo checks §n) cites `R/checks/20261030_multi_memo-checks.R`.
 - Numbers that come from Cees's own Stata analyses are labelled as his; they are not recomputed here.
-- **⚠ C*n*** marks a point that is contested between notes (`consolidation/overlap-map.md` §10). Both sides are given, and they are left open.
+- **⚠ C*n*** marks a point that is contested between notes (`20261130_multi_contested-points.md`). Both sides are given, and they are left open.
 
 ---
 
 ## 1. Data
 
-- **Source:** the BES 2019 face-to-face pairs file, `R/data/raw/bes2019_pairs.dta`, built by Cees. It holds the two marginals and the correlation for every pair of 123 ordinal items, 123 × 122 / 2 = 7,503 pairs (checks §1).
+- **Source:** the BES 2019 face-to-face pairs file, `data/BES/bes2019_pairs.dta`, built by Cees. It holds the two marginals and the correlation for every pair of 123 ordinal items, 123 × 122 / 2 = 7,503 pairs (checks §1).
 - **Items** have 4, 5, 7 or 11 categories (checks §4).
 - **Sample size per pair** ranges from 588 to 3,883, with a median of 2,262 (checks §8).
 - **The marginals are pairwise-complete:** they come from the same cases as each pair's r, so they differ slightly across pairs for the same item [OM, "Missing data and proportions"].
 - **Bounds** are computed by sorting in `R/01_bes_compute_bounds.R` and saved in `output/data/bes_bounds.rds`.
 - **Corrections:**
-  - Cees's draft says "British Election Study 2024"; the data are BES 2019 [NM].
-  - In the variable list Cees sent on 9 September (`varnames and varlabels for min-max_r data.xlsx`), the BES names in column D seem to be one row out of step with the labels in column F, from v38 to v126 [OM, "Data for comparisons within one survey"]. Which column is authoritative is still to be confirmed with Cees.
+  - Cees's draft says "British Election Study 2024"; the data are BES 2019 [NM] (⚠ C12).
+  - In the variable list Cees sent on 9 September (now `data/BES/bes2019_pairs_varlabels.xlsx`; he sent it as `varnames and varlabels for min-max_r data.xlsx`), the BES names in column D seem to be one row out of step with the labels in column F, from v38 to v126 [OM, "Data for comparisons within one survey"]. Which column is authoritative is still to be confirmed with Cees.
 
 ## 2. Measures of how far the bounds shrink
 
@@ -219,4 +219,4 @@ So p-values, likelihood-ratio tests and BIC-based link selection aren't meaningf
 | HW | `archive/absorbed/20260618_plan_meeting-homework.md` | Archived |
 | VM | `archive/absorbed/20260322_plan_voice-memo-draft-v4b.txt` | Archived |
 
-**Check scripts:** `checks/20261130_shrink_bes-mc-checks` (new) and `checks/20261030_multi_memo-checks`.
+**Check scripts:** `R/checks/20261130_shrink_bes-mc-checks` (new) and `R/checks/20261030_multi_memo-checks`.

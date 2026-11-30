@@ -4,7 +4,7 @@ author: "Scott Moser"
 date: "2026-10-31"
 date-format: "D MMMM YYYY"
 bibliography: 20261031_plan_memo-to-cees.bib
-csl: ../../apa.csl
+csl: ../apa.csl
 link-citations: true
 format:
   pdf:

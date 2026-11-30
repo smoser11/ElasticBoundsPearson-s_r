@@ -24,7 +24,7 @@ Prepared 29 November 2026 as input to a consolidation plan. Nothing in the repos
 
 **Renders.** Rendered copies (PDF, Word or HTML made from a Markdown or Quarto source) are listed once in §0 and otherwise treated as their source.
 
-**Related sections.** Claims that contradict each other across files are collected in §10. References that appear in only one file are in §11.
+**Related sections.** Claims that contradict each other across files were collected in §10, now `Notes/20261130_multi_contested-points.md`. References that appear in only one file are in §11.
 
 ---
 
@@ -476,24 +476,7 @@ Prepared 29 November 2026 as input to a consolidation plan. Nothing in the repos
 
 ## 10. Conflicting claims across files
 
-These matter for consolidation: merging the files without resolving these would carry contradictions forward.
-
-| # | Topic | Earlier claim (files) | Later claim (files) |
-|---|---|---|---|
-| C1 | Can the lower (countermonotone) bound always be reached for discrete data? | No, often not: `BFbounds.md`, `Ordinal Variables and Correlation.md`, `untitled text 28.txt`, Extremal .md/.qmd §5.2 and §7 | Yes, always; the Fréchet–Hoeffding lower bound fails only with three or more variables: Novelty memo |
-| C2 | What causes the bounds to be asymmetric? | A skewed marginal: `untitled text 28.txt` §5.3, the literature review's Gap (c), the manuscript's "Strict Asymmetry" corollary (as quoted in the Novelty memo) | The relative *direction* of the two skews: Novelty memo, 31 Oct memo, `LitNotes_Shojima2024.md` |
-| C3 | Can you predict which bound is tighter? | "Coin flip"; unpredictable from univariate marginal properties: `paper/Cees Paper notes..txt` (Mar 2026) | Correlates .94 with −s₁s₂; the sign matches in 83% of pairs (96% when \|s₁s₂\| > .1): Novelty memo, 31 Oct memo. These can both hold (an even split overall, predictable pair by pair), but the "unpredictable" wording conflicts |
-| C4 | Entropy and asymmetry | Lower entropy, more asymmetric bounds: `untitled text 28.txt` | Entropy says almost nothing about the direction of asymmetry: `paper/Cees Paper notes..txt` |
-| C5 | What drives shrinkage? | Difference in means and skew, not kurtosis: June homework. Kurtosis is the strongest predictor: Cees's September memo (as reported in the Novelty memo). Variance matters for the range: `Proofs-OrdinalVariables.md` | Mean and SD differences can't matter in themselves; shape (each item's own skew) does: Novelty memo, 31 Oct memo |
-| C6 | Is the theory new? | "This paper provides all four": `paper/elastic_bounds_lit_review.docx` (Apr 2026) | "None of these results is new": Novelty memo (Oct 2026), accepted at the 23 Oct meeting |
-| C7 | Do rescaled correlation matrices stay valid? | Scott said at the 23 Oct meeting that uncorrected matrices fail in "less than 10%" of cases (corrected in the 31 Oct memo). Rescaled matrices fail only in adversarial settings (7.7–19.3%): 31 Oct memo, which also reports Cees's view that if corrected matrices stay invertible "there is no strong argument against" correcting. Correcting removes the factor-analysis biases: Cees's options memo | Split-rescaled matrices are not PSD in 31% of one-factor data sets, and in 100% of the conditions where raw r gives spurious factors: FA checks of 18–19 Nov and `LitNotes_20261119_FA_categorization.md` |
-| C8 | ANES moral-issue alignment | About 85% of the 2004–2016 decline is the falling ceiling: 31 Oct memo, 23 Oct summary notes | Overstated; it explains a dip, and relative alignment was flat: `20261118_ANES_moral_check_output.txt`, 29 Nov session index |
-| C9 | Sullivan et al. (1978) | Over-time data on the Vietnam war: 23 Oct summary | A 1976 split-ballot experiment: 31 Oct memo, 29 Nov session index |
-| C10 | Citation for the rearrangement result | "Witt 1967", "Witt 1968" (with a ChatGPT-supplied full reference), "Whitt 1978": the 2025 chats | "Whitt 1976": Novelty memo, Extremal .qmd; `paper/references.bib` has `whit76-bivariate`. The Witt 1968 reference is unverified |
-| C11 | Year of Tchen's paper | 1976: literature review | `paper/references.bib` has `tche80-inequalities` (1980), with the same title |
-| C12 | BES year | "British Election Study 2024": Cees's draft section | BES 2019: Novelty memo, memos, pipeline |
-| C13 | The comonotone table | m_{i,j} = min(n_{X=i}, n_{Y=j}) for all cells: Math Proof GPT (inconsistent with the margins) | Differences of min{F_X, F_Y}: Extremal .qmd §2, BFbounds |
-| C14 | Year of Shojima's paper | "Shojima (2024)": Novelty memo, 23 Oct summary, `LitNotes_Shojima2024.md` filename | "Shojima (2025)" (print; online Aug 2024): LitNotes body, memos, memo bib |
+Moved on 30 Nov 2026 to `Notes/20261130_multi_contested-points.md`, which keeps the numbering C1–C14 and gives the files' current locations.
 
 ---
 

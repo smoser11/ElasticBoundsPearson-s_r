@@ -5,7 +5,7 @@
 # more (less) asymmetric". Scores 1, 2, 3 for both items.
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261118_asym_bounds-shape.R > Notes/checks/20261118_asym_bounds-shape_output.txt 2>&1
+#   Rscript R/checks/20261118_asym_bounds-shape.R > R/checks/20261118_asym_bounds-shape_output.txt 2>&1
 
 rmax_from_props <- function(sx, px, sy, py) {
   cx <- cumsum(px); cy <- cumsum(py); cx[length(cx)] <- 1; cy[length(cy)] <- 1

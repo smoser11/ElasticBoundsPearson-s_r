@@ -1,5 +1,7 @@
 # Consolidation of notes, memos and literature
 
+> **Archived 30 Nov 2026.** This plan describes the layout as of commit `8c34328`. Later the same day the folders were reorganised again, so most paths below are out of date; the last section maps them to where they are now. The current layout is described in `Notes/INDEX.md`.
+
 **Goal.** Update, reorganise and consolidate the notes, memos, results and references, so the research can go on from a small set of clear, current documents.
 
 **How we work.**
@@ -167,3 +169,20 @@ paper/       manuscripts, build files, bibliographies, Cees's draft documents
 **Deleted** (exact duplicates, a BibTeX dump, and the outline moved to `Meetings/`): `Notes/20250228_Summarize Voice Memo Discussion.Rmd`; `Notes/LLMconvos.Rmd`; `Notes/Ordinal Variables and PearsonsR.md`; `paper/Final Improved Response- Structured Paper Outline.md`; `paper/dup.txt`
 
 **Edited:** `.gitignore`; `AGENTS.md`; `CLAUDE.md`; `README.md`
+
+## Later reorganisation (30 Nov 2026)
+
+After commit `8c34328`, the supporting folders were moved out of `Notes/`, so that `Notes/` holds only current material:
+
+| Was | Now |
+|---|---|
+| `Notes/checks/` | `R/checks/` |
+| `Notes/correspondence/` | `correspondence/` |
+| `Notes/archive/` | `archive/` |
+| `old_papers/` | `archive/old_papers/` |
+| `consolidation/overlap-map.md` | `archive/absorbed/20261129_repo_overlap-map.md` (its §10 became `Notes/20261130_multi_contested-points.md`) |
+| `consolidation/consolidation-plan.md` | `archive/absorbed/20261130_repo_consolidation-plan.md` (this file) |
+| `R/data/raw/bes2019_pairs.dta` | `data/BES/bes2019_pairs.dta` |
+| `varnames and varlabels for min-max_r data.xlsx` | `data/BES/bes2019_pairs_varlabels.xlsx` |
+
+The live manuscript became `paper/ElasticBounds-r_v7.qmd`, a copy of v6b with the author order changed. v6b was left as it was.

@@ -2,7 +2,7 @@
 #
 # Does the usual t-test for Pearson's r go wrong when the attainable bounds are tight?
 # Supports the "Hypothesis Testing" discussion in the 20 Oct 2026 novelty memo
-# (Notes/correspondence/20261020_lit_novelty-memo.md). Recreated on 29 Nov 2026
+# (correspondence/20261020_lit_novelty-memo.md). Recreated on 29 Nov 2026
 # from the code run in the 13-20 Oct 2026 Claude session (originals were in /tmp).
 #
 # Part A: marginals sampled afresh each replication (the usual sampling model).
@@ -10,7 +10,7 @@
 # Item distribution p = (.85, .10, .04, .01) against its reverse, so r_max is about .14-.15.
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261020_infer_ttest-permutation.R > Notes/checks/20261020_infer_ttest-permutation_output.txt 2>&1
+#   Rscript R/checks/20261020_infer_ttest-permutation.R > R/checks/20261020_infer_ttest-permutation_output.txt 2>&1
 
 px <- c(.85, .10, .04, .01)
 

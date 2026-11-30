@@ -10,7 +10,7 @@
 # positive, so r* = r / r_max throughout (no r_min needed in this domain).
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261118_trends_anes-moral.R > Notes/checks/20261118_trends_anes-moral_output.txt 2>&1
+#   Rscript R/checks/20261118_trends_anes-moral.R > R/checks/20261118_trends_anes-moral_output.txt 2>&1
 
 suppressMessages({library(data.table); library(lme4)})
 options(width = 130)

@@ -59,7 +59,7 @@
 # pair from the marginal counts alone.
 #
 # Reads:
-#   R/data/raw/bes2019_pairs.dta
+#   data/BES/bes2019_pairs.dta
 #
 # Writes:
 #   output/data/bes_perm_zscores.rds  -- per-pair z_raw (closed-form) and
@@ -195,7 +195,7 @@ N_PERM <- 1000   # permutations per pair. Over the real BES nobs range
                  # 1/sqrt(N-1) rather than the simulated sd_r_perm.
 
 cat("Loading BES data...\n")
-bes_path <- "R/data/raw/bes2019_pairs.dta"
+bes_path <- "data/BES/bes2019_pairs.dta"
 bes <- read_dta(bes_path)
 n_pairs <- nrow(bes)
 cat("Loaded", n_pairs, "pairs\n")

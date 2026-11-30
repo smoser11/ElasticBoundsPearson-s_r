@@ -8,7 +8,7 @@
 # with fewer replications.
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261118_matrix_fa-rescaling.R > Notes/checks/20261118_matrix_fa-rescaling_output.txt 2>&1
+#   Rscript R/checks/20261118_matrix_fa-rescaling.R > R/checks/20261118_matrix_fa-rescaling_output.txt 2>&1
 
 suppressMessages(library(data.table))
 set.seed(20261118)

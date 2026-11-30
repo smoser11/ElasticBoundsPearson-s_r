@@ -5,7 +5,7 @@
 # whereas pairwise deletion can produce an indefinite matrix. The 2025 notes said "listwise".
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261130_matrix_pairwise-psd.R > Notes/checks/20261130_matrix_pairwise-psd_output.txt 2>&1
+#   Rscript R/checks/20261130_matrix_pairwise-psd.R > R/checks/20261130_matrix_pairwise-psd_output.txt 2>&1
 
 # Three variables observed in different subsets of 300 cases:
 #   cases   1-100: x1 and x2 only, with x2 =  x1 + noise

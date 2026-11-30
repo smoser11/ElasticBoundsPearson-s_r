@@ -12,7 +12,7 @@
 # the 120 with no religious preference (77+47+61+70+90+120 = 465, the Table IV N).
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261116_trends_miller-stouthard.R > Notes/checks/20261116_trends_miller-stouthard_output.txt 2>&1
+#   Rscript R/checks/20261116_trends_miller-stouthard.R > R/checks/20261116_trends_miller-stouthard_output.txt 2>&1
 
 rmax_from_props <- function(sx, px, sy, py) {
   cx <- cumsum(px); cy <- cumsum(py); cx[length(cx)] <- 1; cy[length(cy)] <- 1

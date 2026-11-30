@@ -77,7 +77,7 @@ The research content is in the other five consolidated documents (§8).
 | 2026-03-21/22 | Manuscript v5c and v6; Scott's voice memo on v4b (structure notes, then findings from Claude Code: asymmetry a "coin flip"; entropy and C1; categories; the spur) | `paper/`; [VM] |
 | Mar–Apr 2026 | Scott's email of 21 Mar; Cees's email of 6 Apr, doubting how much is new [OM] (thread printed 7 Apr); v6a (12–23 Apr); Consensus literature review (29 Apr) | Meetings index; `paper/`; `archive/ai_reviews/20260429_lit_ai-review-consensus.docx` |
 | 2026-06-18 | Meeting: agreed structure (introduction; literature review; theory, "metrics of constraint"; Monte Carlo (Scott); BES (Cees); implications (Scott)) and homework | [HW] |
-| 2026-06-20/23 | Manuscript v6b (current); plain-language explanations | `paper/ElasticBounds-r_v6b.qmd`; `archive/absorbed/20260623_plan_plain-language-bank.md` |
+| 2026-06-20/23 | Manuscript v6b; plain-language explanations | `paper/ElasticBounds-r_v6b.qmd`; `archive/absorbed/20260623_plan_plain-language-bank.md` |
 | 2026-07-07 | Meeting; no written summary. Cees asked whether rescaling damages a correlation matrix, and raised difficulty factors | [OM] |
 | Aug–Sep 2026 | Cees's beta-regression memo and draft section; variable list; email "more words" (9 Sep) | Cees's documents in `Notes/`; Meetings index |
 | 2026-10-12/20 | Claude session: review of Cees's analysis; Wasserstein formula; t-test check; novelty search; Shojima read; ANES pilot; factor-analysis pilot | [SX]; novelty memo |
@@ -85,11 +85,11 @@ The research content is in the other five consolidated documents (§8).
 | 2026-10-23 | Meeting: most theory in print; framings A and B; groups whose marginals differ; one measure or two bounds; invertibility | [MS]; [OM] |
 | 2026-10-30 / 31 | Memo to Cees on the meeting, with checks, decisions D1–D8 and homework (not yet sent) | `correspondence/20261031_plan_memo-to-cees.qmd` |
 | 2026-11-11 | Cees's options memo | `CvdE to SM - Options from discussion 27-10-20205.docx` (the filename date is wrong) |
-| 2026-11-16/19 | Checks: Miller & Stouthard; ANES moral issues (the 31 Oct claim overstated); bound shapes; split rescaling and all rescalings in factor analysis; factor-analysis literature | `checks/`; [SI] |
+| 2026-11-16/19 | Checks: Miller & Stouthard; ANES moral issues (the 31 Oct claim overstated); bound shapes; split rescaling and all rescalings in factor analysis; factor-analysis literature | `R/checks/`; [SI] |
 | 2026-11-29 | ANES branch merged into `main`; nested old copy pruned; session materials archived | [CP]; [SI] |
-| 2026-11-30 | Manuscript render switched to the 2026 master bib (commit `aa249f1`, which also added the bib itself to GitHub); notes consolidated into these documents | git log; `consolidation/` |
+| 2026-11-30 | Manuscript render switched to the 2026 master bib (commit `aa249f1`, which also added the bib itself to GitHub); notes consolidated into these documents; the folders reorganised (`correspondence/`, `archive/` and `data/` at the top level, the check scripts in `R/checks/`); manuscript v7 made from v6b, with the author order changed | git log; `archive/absorbed/20261130_repo_consolidation-plan.md`; `paper/ElasticBounds-r_v7.qmd` |
 
-**Earlier titles** (from `old_papers/`):
+**Earlier titles** (from `archive/old_papers/`):
 
 - "Marginal Extremes: Defining the Limits of Association in Cross-Tabulated Data", a name ChatGPT suggested in 2025 [PO];
 - "Elastic Bounds of Pearson's r: Theoretical and Empirical Insights for Ordinal Data";
@@ -136,15 +136,15 @@ These were made in the October–November sessions [SX; SI]:
 
 ## 7. Repository, tools and housekeeping
 
-**Layout.** Since 30 Nov 2026, `Notes/` holds:
+**Layout.** Since 30 Nov 2026:
 
-- seven consolidated documents;
-- `checks/` (the scripts that back their numbers);
-- `correspondence/` (your memos to Cees, kept as written);
-- `archive/` (everything replaced, with the two AI-generated reviews and the literature table in `archive/ai_reviews/`);
-- Cees's own documents, unchanged.
+- `Notes/` holds only current material: the seven strand documents, the register of contested points, `INDEX.md`, and Cees's own documents (unchanged);
+- `R/checks/` holds the scripts that back the documents' numbers;
+- `correspondence/` holds Scott's memos to Cees, kept as written;
+- `archive/` holds everything replaced, including the two AI-generated reviews and the literature table (`archive/ai_reviews/`) and the earlier papers (`archive/old_papers/`); archived code stays in `R/_archive/`;
+- `data/` holds all raw data: `data/BES/` and the local `data/ANES/`.
 
-The reorganisation is recorded in `consolidation/`.
+The naming conventions are listed in `Notes/INDEX.md`. The consolidation is recorded in `archive/absorbed/20261129_repo_overlap-map.md` and `archive/absorbed/20261130_repo_consolidation-plan.md`.
 
 **Tools:**
 
@@ -159,7 +159,7 @@ The reorganisation is recorded in `consolidation/`.
   - `R/10` isn't listed;
   - the Monte Carlo now covers K = 3–11 (3, 4, 5, 6, 7, 9, 10, 11).
 - **`R/06` has two reporting bugs** (matrices document §3).
-- **The manuscript.** Its render copies the master bib into `paper/references.bib` (setup chunk of `paper/ElasticBounds-r_v6b.qmd`, now pointing at the 2026 file). Overleaf pulls the repository from GitHub [`paper/render.sh`].
+- **The manuscript.** Its render copies the master bib into `paper/references.bib` (setup chunk of `paper/ElasticBounds-r_v7.qmd`, pointing at the 2026 file). Overleaf pulls the repository from GitHub [`paper/render.sh`].
 
 ## 8. The consolidated documents
 
@@ -172,8 +172,9 @@ The reorganisation is recorded in `consolidation/`.
 | `20261130_trends_mechanical-substantive.md` | Framing A: mechanical vs substantive change |
 | `20261130_lit_literature-review.md` | The literature, with an index of every cited work and PDF |
 | `20261130_plan_project-log.md` | This log |
+| `20261130_multi_contested-points.md` | The register of contested points, C1–C14 |
 
-Contested points between the old notes are numbered C1–C14 in `consolidation/overlap-map.md` §10. They are tabled for discussion, and each document marks the ones it touches.
+Contested points between the old notes are numbered C1–C14 in `20261130_multi_contested-points.md`. They are tabled for discussion, and each document marks the ones it touches.
 
 ## 9. Sources
 

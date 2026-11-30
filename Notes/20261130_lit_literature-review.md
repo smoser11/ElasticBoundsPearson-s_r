@@ -38,7 +38,7 @@ Shojima [@shoj25-maximal] is the closest paper, published online in August 2024.
 - The bounds are generally not symmetric; r_max = 1 only for identical marginals with equal numbers of categories; r_min = −1 only for mirrored marginals.
 - Simulations use only binomial marginals (§5, pp. 518–519).
 - It recommends polychorics, or rescaling by ρ/ρ_max (ρ ≥ 0) or ρ/ρ_min (ρ < 0) after Cureton, leaving the properties of ρ\* "for future study" (p. 522).
-- We reproduce his Table 3 (.858 / −.845) and Table 1 (.795 / −.767) from his printed marginals (`checks/20261030_multi_memo-checks`, §3).
+- We reproduce his Table 3 (.858 / −.845) and Table 1 (.795 / −.767) from his printed marginals (`R/checks/20261030_multi_memo-checks`, §3).
 
 **What our paper should say about it [SN; OM, footnotes 1–9]:**
 
@@ -59,7 +59,7 @@ Cees found the simulations limited and the treatment of empty categories unsatis
 
 ### Other work on the bounds
 
-- **Classic sources** for the sorting construction and the Fréchet–Hoeffding bounds: Hoeffding [@hoef40-masstabinvariante], Fréchet [@frec51-tableaux], Whitt [@whit76-bivariate], Cambanis, Simons & Stout [@camb76-inequalities] and Tchen [@tche80-inequalities]. All are **not yet read**. The Consensus review dates Tchen 1976; the bib entry is 1980 (overlap map C11). Hardy, Littlewood & Pólya [@hard52-inequalities], Theorem 368, for the rearrangement inequality; **not yet read**. The 2025 chats cite the sorting result as "Witt 1967", "Witt 1968" (a ChatGPT-supplied reference, unverified) or "Whitt 1978"; read Whitt (1976) before citing (overlap map C10).
+- **Classic sources** for the sorting construction and the Fréchet–Hoeffding bounds: Hoeffding [@hoef40-masstabinvariante], Fréchet [@frec51-tableaux], Whitt [@whit76-bivariate], Cambanis, Simons & Stout [@camb76-inequalities] and Tchen [@tche80-inequalities]. All are **not yet read**. The Consensus review dates Tchen 1976; the bib entry is 1980 (⚠ C11). Hardy, Littlewood & Pólya [@hard52-inequalities], Theorem 368, for the rearrangement inequality; **not yet read**. The 2025 chats cite the sorting result as "Witt 1967", "Witt 1968" (a ChatGPT-supplied reference, unverified) or "Whitt 1978"; read Whitt (1976) before citing (overlap map C10).
 - **Shih & Huang** [@shih92-evaluating] already divided correlations by their attainable maximum (p. 1211), and noted that the bounds need not be symmetric about 0 (p. 1210). **Read** (pages) [OM].
 - **φ_max and φ_min** for two-category items: Guilford (1965; not in master bib) and Cureton [@cure59-note]. Both **not yet read**; Cureton's PDF is in `literature/` [FN].
   - Davenport & El-Sanhurry [@dave91-phi]: **abstract**. It calls φ/φ_max an asymmetrical step function that is nonrobust where it should be most useful, and also considers φ_min. The full text is in `literature/`, not yet read [FN].
@@ -175,7 +175,7 @@ Sources: [SI; OM].
 
 - It maps five sub-areas: bounds machinery, the robustness debate, permutation testing, effect-size benchmarks, and multivariate methods.
 - It claims six gaps, including that no paper gives analytic corollaries, necessary-and-sufficient symmetry conditions, a proof that one skewed marginal causes asymmetry, or constraint metrics, and that "This paper provides all four".
-- The October novelty search found that most of this is already published (overlap map C6; [NM]).
+- The October novelty search found that most of this is already published (⚠ C6; [NM]).
 - Under cross-national comparability of survey scales it lists King et al. (2003; not in master bib) and Heath et al. (2009; not in master bib).
 - Its dates differ from the bib for Tchen (1976 vs 1980), Grønneberg et al. (2022, the online version of `gron24-factor`) and Holgado-Tello et al. (2008 vs 2010).
 
@@ -227,7 +227,7 @@ All are covered above.
 - **Not in master bib, cited in one note:** Akkerman et al. 2014; Aronow, Samii & Assenova 2015; Boutyline & Vaisey 2017; Box & Cox 1964; Castanho Silva et al. 2020; Diaconis & Efron 1985; Embrechts et al. 2002; Evans, Heath & Lalljee 1996; Ferrari & Cribari-Neto 2004; Goodman & Kruskal 1954; Gorsuch 1983; Heath et al. 2009; Hoffman 1963; Irpino & Romano / Verde & Irpino; Jennings 1992; King et al. 2003; Linden 2025; Luger 2024; Marsh 1996; Schober et al. 2018; Verhulst et al. 2021; Welz et al. 2024; Yang-Wallentin et al. 2010.
 - **PDF on hand but no entry:** Calkins (1974).
 - **Duplicate entries:** Kampen & Swyngedouw (`00-kampen`, `kamp00-ordinal`); Lodge 1979 (`08-milton`, `lodg79-comparisons`).
-- **Year differences** with the notes: Hare (2021 vs 2022), Irpino et al. (2011 vs 2014), Tchen (1976 vs 1980), Holgado-Tello (2008 vs 2010), Shojima (2024 vs 2025).
+- **Year differences** with the notes: Hare (2021 vs 2022), Irpino et al. (2011 vs 2014), Tchen (1976 vs 1980; ⚠ C11), Holgado-Tello (2008 vs 2010), Shojima (2024 vs 2025; ⚠ C14).
 
 ## 11. Sources
 
@@ -262,7 +262,7 @@ All are covered above.
 - *Reading status:* what the notes record about how the work was read.
 - *Discussed in:* the consolidated documents, and the two memos to Cees, that mention the work.
 
-Built 30 Nov 2026 from the reference count in `consolidation/overlap-map.md` §11, plus Babchishin et al. (2016), which that count missed.
+Built 30 Nov 2026 from the reference count in `archive/absorbed/20261129_repo_overlap-map.md` §11, plus Babchishin et al. (2016), which that count missed.
 
 | Work | Master-bib key | PDF | Reading status | Discussed in |
 |---|---|---|---|---|

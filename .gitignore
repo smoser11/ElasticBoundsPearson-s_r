@@ -20,3 +20,5 @@
 /data/ANES
 # Local copy of the master BibTeX library (kept out of the public repo)
 /paper/scottAll*.bib
+# Office lock files (created while a document is open)
+~$*

@@ -5,7 +5,7 @@
 # that are not already checked in checks/20261030_multi_memo-checks.
 #
 # Run from the repository root:
-#   Rscript Notes/checks/20261130_shrink_bes-mc-checks.R > Notes/checks/20261130_shrink_bes-mc-checks_output.txt 2>&1
+#   Rscript R/checks/20261130_shrink_bes-mc-checks.R > R/checks/20261130_shrink_bes-mc-checks_output.txt 2>&1
 #
 # Reads: output/data/bes_bounds.rds, output/data/mc_bounds.rds,
 #        output/data/bes_tau_bounds.rds, output/data/bes_perm_zscores.rds

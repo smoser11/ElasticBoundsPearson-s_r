@@ -285,7 +285,7 @@ cat("(a deeper version of this check -- 8000 burn-in / 8000 kept steps per\n",
 # Demo: percentile-in-the-polytope + the Version-B z-score, for 4 real BES
 # pairs spanning a range of N, J, K. Marginal counts below are the actual
 # var1freq*/var2freq* columns (categories 1..J / 1..K; freq0 is an unused
-# sentinel, always 0) read from R/data/raw/bes2019_pairs.dta, hardcoded here
+# sentinel, always 0) read from data/BES/bes2019_pairs.dta, hardcoded here
 # so this script stays dependency-free (no haven::read_dta() needed).
 # =============================================================================
 cat("\n=============================================================\n")
