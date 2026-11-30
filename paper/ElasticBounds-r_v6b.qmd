@@ -96,7 +96,7 @@ if (!requireNamespace("fs", quietly = TRUE)) install.packages("fs")
 
 # Define paths
 home_dir <- Sys.getenv("HOME")
-bib_source <- fs::path(home_dir, "Dropbox", "Bibliog", "scottAll5-BBL-URLdoi2024.bib")
+bib_source <- fs::path(home_dir, "Dropbox", "Bibliog", "scottAll5-BBL-URLdoi2026.bib")
 bib_target <- "references.bib"
 
 # Only copy if target doesn't exist or source is newer
