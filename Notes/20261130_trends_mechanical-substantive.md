@@ -45,7 +45,7 @@ $$\Delta r=\underbrace{\bar r^{*}\,\Delta r_{\max}}_{\text{bounds moving (mechan
 
 - even "maximally constrained" preferences can produce almost any r;
 - elite-vs-mass comparisons can come from different distributions;
-- his "maximal constraint" correlation is our r_max [Theory §5];
+- his Fig. 1 gives a hypothetical example in which each group's binary correlation equals its own r_max [Theory §5]. Fig. 3 instead dichotomises observed continuous responses at different cutpoints. The distinction is set out in `20261130_lit_literature-review.md` §5;
 - he analyses no trends, and cites neither the bounds literature nor the 1970s debate.
 
 **⚠ C9: Sullivan et al. (1978).** The 23 Oct summary records them as "over-time data … (Vietnam war)" [MS]. In fact it is a split-ballot experiment in the Twin Cities in 1976, with Vietnam only as background [@sull78-ideological, pp. 234, 239 and n. 4; OM; SI, correction 2]. The 23 Oct summary is superseded on this point.
@@ -159,6 +159,26 @@ Trends per decade come from mixed models with a random intercept and slope for e
 - Within-survey comparisons need respondent-level data. The BES pairs file holds only pair summaries; the BES 2019 face-to-face microdata include interest and attention items (v1, v61) [OM; MS].
 - Whether Cees still has those data and his Stata set-up, and whether the 1986 Dutch panel is accessible, are open questions [OM].
 
+### 5.1 First BES screen, 30 Nov 2026
+
+**Political interest.** In the 2019 BES post-election cross-section, the clearest candidate in absolute terms is the correlation between liking the Greens and propensity to vote Green. It falls from .725 to .599 between respondents with higher and lower political interest. The upper bound falls from .939 to .889. Its movement accounts for −.036 of the −.126 difference under the identity in §1. The Brexit Party is a second candidate. Its ceiling accounts for −.023 of a smaller difference of −.040. These are descriptive contrasts among respondents who answered both questions. [Screen output](../R/checks/20261130_trends_bes-subgroups_output.txt)
+
+The screen covers all five parties asked about across Britain in both sets of questions. Higher interest combines “very” and “fairly” interested on A03. Lower interest combines “not very” and “not at all”. For each party, the liking item (S01) and vote propensity item (Q10_CSES) are scored 0–10. Both marginals, bounds and Pearson correlations use the same pairwise-valid respondents and CSES demographic weights (`wt_demog_cses`). TV is total-variation distance between the groups' score distributions, with 0 indicating identical distributions. Differences below run from higher to lower interest. [BES 2019 survey guide](https://doc.ukdataservice.ac.uk/doc/8875/mrdoc/pdf/8875_bes_rps_2019_doc_1-2-0.pdf) · [Reproducible check](../R/checks/20261130_trends_bes-subgroups.R)
+
+| Party | TV, liking | TV, propensity | r, higher interest | r, lower interest | Difference in r | Bounds moving | Position within bounds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Conservative | .158 | .118 | .836 | .728 | −.108 | −.010 | −.098 |
+| Labour | .100 | .105 | .798 | .739 | −.059 | −.003 | −.056 |
+| Liberal Democrat | .137 | .120 | .721 | .571 | −.151 | −.010 | −.141 |
+| Brexit Party | .214 | .129 | .729 | .689 | −.040 | −.023 | −.017 |
+| Green | .176 | .099 | .725 | .599 | −.126 | −.036 | −.090 |
+
+**Who answered matters.** Among respondents with a usable CSES weight, 81% of the higher-interest group and 57% of the lower-interest group supplied both Green ratings. The Green bounds component is −.034 without weights and −.038 using only people who answered all ten party items. The Brexit Party bounds component is also stable across these checks, but its total gap shrinks to −.023 in the common sample. A percentage of the gap would make the apparent importance of the ceiling depend heavily on which respondents were included. None of these checks identifies the preferences of nonresponders. [Screen output](../R/checks/20261130_trends_bes-subgroups_output.txt)
+
+**Sex and gender.** The available item Y09 asks how respondents describe themselves. For the male-to-female contrast, the Brexit Party shows the largest absolute bounds component among the five parties, −.024 of a −.031 difference. For the other four parties the component is below .010 in absolute value. This answers a question about self-described gender. Whether the project requires a separate measure of sex remains open. [BES 2019 survey guide, Y09](https://doc.ukdataservice.ac.uk/doc/8875/mrdoc/pdf/8875_bes_rps_2019_doc_1-2-0.pdf) · [Screen output](../R/checks/20261130_trends_bes-subgroups_output.txt)
+
+**Before and after the EU referendum — awaiting the 2016 microdata.** Wave 8 ran from 6 May to 22 June, and wave 9 from 24 June to 4 July, either side of the 23 June vote. Start with same-party liking and propensity for the Conservatives, Labour and Liberal Democrats. The main party grids cover both waves. Verify routing, matching IDs, weights and valid paired answers in the data. Compare the same respondents with valid answers in both waves to keep the change in sample composition separate from the movement in the ceiling. Wave 7 offers a pre-campaign baseline. The file named `BES_panel.dta` used above contains the **2019 post-election survey**. It cannot supply pre-referendum responses. [BES panel documentation, UKDS 8202](https://doc.ukdataservice.ac.uk/doc/8202/mrdoc/pdf/8202_bes_waves_1-25_documentation.pdf) · [BES teaching release](https://doi.org/10.48420/25460980)
+
 ## 6. Related methods
 
 - **Economics.** Decompositions split a difference between groups into a composition effect and a structure effect: Oaxaca [@oaxa73-malefemale] and Blinder [@blin73-wage], and the reweighting of DiNardo, Fortin & Lemieux [@dina96-labor], reviewed by Fortin, Lemieux & Firpo [@fort11-chapter, pp. 2, 5, 7, 12]. Only the review has been read [OM].
@@ -181,7 +201,7 @@ The LP dual gives how much each category's shift moves r_max [Theory §3.5]. Whe
 | D7: define the substantive part as r\* or as margin-free odds ratios | Open [OM] |
 | Use r_min for the 7% of negative ANES pair-years; robustness of the moral result | To do [OM] |
 | Which Stouthard article Cees meant; chapter and page in *Electoral Change* | Asked of Cees [OM] |
-| Respondent-level BES data; access to the 1986 Dutch panel | Asked of Cees [OM] |
+| Respondent-level BES data; access to the 1986 Dutch panel | 2019 subgroup screen complete (§5.1). The 2016 before/after screen needs panel responses. Access to the Dutch panel is still open [OM]. |
 | Read the decomposition and partial-identification sources marked "not yet read" | Open [OM] |
 | ⚠ C8, C9 | Tabled; C9 is settled by the 31 Oct memo |
 

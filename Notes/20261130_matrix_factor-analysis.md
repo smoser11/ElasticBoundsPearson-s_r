@@ -160,6 +160,24 @@ This matters here because the BES marginals and correlations are pairwise-comple
 
 ## 8. Open points
 
+**Scott's frontier question (2 December 2026).** Fix the number of true factors in the simulation. For each dataset, take the same raw Pearson correlation matrix `S₀` and item marginals, apply each candidate transformation separately, and compare how often each transformation retains spurious factors and how often its matrix is **singular**. The proposed frontier across transformations remains an open question.
+
+Scott also distinguished a second experiment. The split adjustment keeps the sign, dividing a positive correlation by its upper bound and a negative correlation by the magnitude of its lower bound. Varying α in `(1 − α) S₀ + α S_split` traces the effect of the strength of this one adjustment.
+
+For both experiments, record singularity separately from a negative eigenvalue. A symmetric matrix is singular if any eigenvalue is zero. A positive semidefinite matrix can be singular, and an indefinite matrix can be invertible. Positive definiteness guarantees invertibility. The November non-PSD rates therefore answer a different question from Scott's non-invertibility rates.
+
+**Fixed-marginal comparison, 2 December 2026.** The [factor-recovery check](../R/checks/20261202_matrix_factor-recovery.R) simulates 1,000 datasets with 600 respondents and 12 three-category items. Every dataset has the same counts on each item (480/90/30 on six items, reversed on the other six) and the same ceiling matrix. One, two or three latent factors generate the responses. The factors use Gaussian or skewed components. Factor blocks either follow the split in item skew or span both kinds of items. Empirical cutpoints impose the exact counts. Parallel analysis compares the component eigenvalues against method-specific cutoffs from 200 independent column permutations. The November design used common Gaussian cutoffs, so the two studies' rates describe different experiments.
+
+The table gives the percentage that both retained the generating factor count and produced a numerically positive-definite matrix. There were 200 one-factor datasets and 400 each with two and three factors. The fallback uses unsmoothed polychorics if numerically positive definite, otherwise raw Pearson. All matrices returned were numerically nonsingular at relative tolerance `1e-8`. The [saved results](../R/checks/20261202_matrix_factor-recovery_output.txt) separately report over-retention, under-retention, indefinite matrices, estimation failures and agreement with the generating loading space.
+
+| Generating factors | Raw Pearson | Unsmoothed polychoric | Polychoric with Pearson fallback |
+|---|---:|---:|---:|
+| 1 | 1.5% | 38.5% | 38.5% |
+| 2 | 67.5% | 70.75% | 71.75% |
+| 3 | 30.5% | 19.25% | 22.75% |
+
+The preferred method can change even at fixed factor count, latent family and observed marginals. With two skewed latent factors, raw Pearson and polychoric succeeded in 96 and 56 of 100 datasets when factor blocks followed item skew, and in 74 and 95 when the blocks crossed it. Marginals alone cannot distinguish these cases. These are deliberately lopsided items. The fallback is a candidate for testing, and D5–D6 remain open.
+
 | Point | Status |
 |---|---|
 | D5: what framing B recommends (e.g. split rescaling plus a check of the smallest eigenvalue) | Open [OM] |

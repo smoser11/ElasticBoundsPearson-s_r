@@ -1,0 +1,44 @@
+BES 2019 post-election survey. Positive CSES demographic weight. Row counts and valid fractions are unweighted; statistics are weighted.
+A = very/fairly interested, B = not very/not at all interested (a03).
+        party  n_A n_B valid_A valid_B TV_liking TV_propensity    r_A    r_B
+ Conservative 1559 493  0.9392  0.7325   0.15767       0.11754 0.8358 0.7276
+       Labour 1518 478  0.9145  0.7103   0.09997       0.10460 0.7981 0.7388
+      Lib Dem 1400 395  0.8434  0.5869   0.13742       0.11983 0.7213 0.5708
+ Brexit Party 1437 418  0.8657  0.6211   0.21400       0.12898 0.7294 0.6893
+        Green 1342 384  0.8084  0.5706   0.17598       0.09944 0.7255 0.5994
+ bound_A bound_B share_A share_B  delta_r mechanical   within
+  0.9804  0.9675  0.8525  0.7521 -0.10817  -0.010328 -0.09785
+  0.9677  0.9635  0.8248  0.7668 -0.05933  -0.003331 -0.05599
+  0.9381  0.9239  0.7689  0.6178 -0.15052  -0.009822 -0.14069
+  0.9338  0.9040  0.7811  0.7625 -0.04007  -0.022946 -0.01712
+  0.9387  0.8894  0.7729  0.6739 -0.12607  -0.035630 -0.09044
+
+A = male, B = female on self-described gender (y09).
+        party  n_A  n_B valid_A valid_B TV_liking TV_propensity    r_A    r_B
+ Conservative 1000 1056  0.9251  0.8381   0.05345       0.08014 0.8012 0.8267
+       Labour  980 1020  0.9066  0.8095   0.07127       0.09721 0.7489 0.8192
+      Lib Dem  909  888  0.8409  0.7048   0.09139       0.09462 0.7022 0.6734
+ Brexit Party  927  931  0.8575  0.7389   0.05052       0.05359 0.7332 0.7026
+        Green  867  860  0.8020  0.6825   0.12775       0.09813 0.7113 0.6823
+ bound_A bound_B share_A share_B  delta_r mechanical    within
+  0.9817  0.9705  0.8161  0.8518  0.02553  -0.009313  0.034845
+  0.9695  0.9634  0.7725  0.8503  0.07025  -0.004952  0.075203
+  0.9316  0.9380  0.7537  0.7179 -0.02875   0.004709 -0.033464
+  0.9391  0.9080  0.7808  0.7738 -0.03064  -0.024171 -0.006471
+  0.9324  0.9287  0.7628  0.7346 -0.02903  -0.002798 -0.026229
+
+Interest contrast, sensitivity of all five pairs to sample and weights:
+unweighted 
+        party  n_A n_B  delta_r mechanical   within
+ Conservative 1559 493 -0.09547  -0.011063 -0.08440
+       Labour 1518 478 -0.08625  -0.006754 -0.07949
+      Lib Dem 1400 395 -0.16061  -0.015057 -0.14555
+ Brexit Party 1437 418 -0.04256  -0.020290 -0.02227
+        Green 1342 384 -0.11935  -0.033914 -0.08544
+common_respondents 
+        party  n_A n_B  delta_r mechanical    within
+ Conservative 1234 310 -0.09526  -0.009392 -0.085868
+       Labour 1234 310 -0.08874  -0.001423 -0.087315
+      Lib Dem 1234 310 -0.16069  -0.006474 -0.154220
+ Brexit Party 1234 310 -0.02250  -0.023775  0.001279
+        Green 1234 310 -0.13945  -0.037937 -0.101514

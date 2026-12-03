@@ -1,0 +1,119 @@
+---
+title: "Ordinal correlation matrices and the price of recovering a dimension"
+subtitle: "A research note for the ElasticBounds project"
+date: 2026-12-03
+lang: en-GB
+bibliography: 20261203_matrix_adjustments-frontiers.bib
+link-citations: true
+format:
+  html:
+    toc: true
+---
+
+## Which trade-off survives calibration?
+
+Suppose $q$ latent factors generate $p$ ordinal items. Let $S_0$ be the ordinary Pearson matrix of the scored responses on a common set of respondents. These are zero-order correlations. Each candidate procedure produces a symmetric matrix $A$ with ones on its diagonal. We want a dimension decision, an admissible input to factor analysis or SEM, and interpretable pairwise coefficients. These objectives can part company.
+
+For the component-eigenvalue parallel analysis used in this project, **one can guarantee positive definiteness and preserve every dimension decision** by shrinking the whole matrix towards the identity by the same fixed amount on observed and null data. Under that rule the price is paid in the size of the coefficients. It can be large. A frontier with just two axes, correct count and positive definiteness, would give full credit even to procedures that attenuate every association almost to zero.
+
+## Calibrating parallel analysis separately for each procedure
+
+1. Independently shuffle the respondent order within each item. This keeps all the item frequencies, including ties and opposite skews, and destroys between-item association in the permutation distribution. Use the *same* shuffled datasets for all methods.
+2. On every shuffle, repeat the procedure used to make the observed matrix. For Pearson compute Pearson again. For a polychoric analysis re-estimate the polychorics. For a sign-specific adjustment recompute the correlations and apply the signed denominators. If the procedure includes estimation, smoothing or choosing a method after inspecting the data, repeat that step too.
+3. Sort the eigenvalues within each matrix. For method $m$ and rank $j$, take the 95th percentile of that method's $j$th null eigenvalue. Starting at the largest, retain consecutive observed eigenvalues strictly exceeding their matched cutoffs. Stop at the first failure.
+
+The December script used 200 permutations, 600 respondents and 12 three-category items. The item counts were fixed across all 1,000 simulated datasets, so the same cutoff table could be reused. These entries come from rerunning the null section of the [2 December check](../R/checks/20261202_matrix_factor-recovery.R).
+
+| Eigenvalue rank | Pearson | U1 | U3 | Sign-specific | Endpoint-linear | Polychoric |
+|---|---:|---:|---:|---:|---:|---:|
+| First | 1.293 | 1.241 | 1.482 | 1.913 | 2.111 | 1.574 |
+| Second | 1.212 | 1.174 | 1.349 | 1.670 | 1.964 | 1.401 |
+
+For example, a second eigenvalue of 1.30 clears the Pearson cutoff and falls below the polychoric cutoff, assuming the first eigenvalue already cleared its own cutoff. The full-independence null is a reference distribution for the retention rule. Calling the cutoff “95%” does not establish a 5% test for a second factor when one real factor already exists. That error rate must be measured on one-factor data. When the input is indefinite, the spectrum can still be computed. A count obtained this way records what the eigenvalue rule says. Record separately whether the intended factor model could be fitted.
+
+The November check used a common reference from Gaussian Pearson matrices. The December check calibrated each of the six base methods. Its exploratory fallback, “polychoric if PD, otherwise Pearson”, inherited the cutoff of the selected method. A prospective evaluation should calibrate that entire selection rule. The designs also changed between months, so comparing the two sets of rates does not isolate calibration. For the basis of parallel analysis, permutation references and ordinal implementations, see [@horn65-rationale; @buja92-remarks; @garr13-new].
+
+## What happens when the smallest eigenvalue crosses zero?
+
+For a real symmetric matrix, positive semidefiniteness (PSD) means $\lambda_{\min}\geq0$, positive definiteness (PD) means $\lambda_{\min}>0$, and singularity means $\min_j|\lambda_j|=0$. A negative eigenvalue gives a contrast with negative implied variance and rules out a covariance interpretation. An inverse exists whenever every eigenvalue is nonzero. In numerical work report the tolerance, the smallest signed eigenvalue, and the smallest absolute eigenvalue or the condition number. A positive but very small eigenvalue can make inversion unstable.
+
+Here is an example in which every adjusted entry comes from the **same four respondents**. Their responses to $(A,B,C)$ are $(1,1,0)$, $(0,1,1)$, $(0,1,0)$ and $(0,0,0)$. The positive rates are $(1/4,3/4,1/4)$. The observed correlations for $AB$ and $BC$ attain their upper bounds, $1/3$. The $AC$ correlation attains its lower bound, $-1/3$. Dividing each observed $r$ by its attainable magnitude gives
+
+$$
+S_0=\begin{pmatrix}1&1/3&-1/3\\1/3&1&1/3\\-1/3&1/3&1\end{pmatrix},
+\qquad
+A_{\rm split}=\begin{pmatrix}1&1&-1\\1&1&1\\-1&1&1\end{pmatrix}.
+$$
+
+If $A$ and $B$ are perfectly positively correlated and so are $B$ and $C$, then $A$ and $C$ must also be perfectly positively correlated. The pairwise corrections demand the opposite. For $S_\alpha=(1-\alpha)S_0+\alpha A_{\rm split}$, the smallest eigenvalue is $(1-4\alpha)/3$. It equals zero at $\alpha=1/4$. For $1/4<\alpha\leq1$ the matrix is indefinite and invertible. At full adjustment its eigenvalues are $2,2,-1$.
+
+There is also a quantitative limit here. For any unit-diagonal PSD matrix, the variance of the contrast $(1,-1,1)$ gives $s_{AB}+s_{BC}-s_{AC}\leq3/2$. At least one of these three requested signed magnitudes must therefore fall to $1/2$ or below. The equal-magnitude solution attains $1/2$ on the PSD boundary. This supplies an observable lower bound on the adjustment sacrificed to achieve compatibility in this example. The same inequality can flag incompatible triples in a larger matrix. Passing every triple check still leaves higher-dimensional constraints to check.
+
+## What the simulations already show
+
+| Question | Project result | Why a comparison based on correct counts would miss it |
+|---|---|---|
+| Can a method suppress false factors by suppressing real ones? | In December, raw Pearson over-retained for 98.5% of the one-factor data and polychoric for 0%. With three true factors, they under-retained for 68% and 77.75% respectively. | False-positive control and sensitivity to a weak real factor are distinct. A method that always returns one dimension would excel at the first. |
+| Does estimating correlations well produce an admissible matrix? | In November's 900 one-factor datasets, polychoric versus U3 had mean off-diagonal RMSE of .053 versus .115 against the generating latent correlations. The corresponding indefinite rates were 11.7% versus 6.8%, and over-retention rates were 4.6% versus 18.7%. | Polychoric did better on two objectives, U3 on the third. The latent Gaussian generator gives the polychoric model a favourable target. |
+| Does a usable answer recover the right directions? | With three factors in December, Pearson returned a PD matrix and the correct count in 30.5% of datasets, polychoric in 19.25%. Among their respective successes, median cosines of the largest principal angle with the true loading space were .907 and .945. | A method can recover the loading space well on a smaller, different subset. Report coverage and conditional accuracy together. Also compare subspaces on shared successes. |
+| Can univariate margins select the procedure for a researcher who does not know $q$? | Under two skewed factors with identical item frequencies across conditions, Pearson versus polychoric had PD-and-correct rates of 96% versus 56% when the factor blocks aligned with item skew. When the blocks cut across item skew the rates were 74% versus 95%. Each cell contains 100 datasets. | A rule observing only those margins must make the same choice for both designs. The observed joint responses may still inform a rule. These cells supply a test of such a rule. |
+
+The November results come from the [transform comparison](../R/checks/20261119_matrix_fa-transforms_output.txt) and the December results from the [factor-recovery comparison](../R/checks/20261202_matrix_factor-recovery_output.txt). The December count is an eigenvalue decision used to estimate the number of generating factors. Factor recovery in a fitted common-factor model remains a separate empirical question.
+
+Two other outcomes already examined matter for a differently framed paper. The [inference simulations](20261130_infer_inference-simulation.md) show that near-nominal *total* rejection can conceal severe directional imbalance with strongly opposed binary margins. Report positive- and negative-tail size and power if proposing an inferential correction. The [trends comparison](20261130_trends_mechanical-substantive.md) documents a constructed table where changing margins while preserving the local odds ratios moves Pearson $r$ from .604 to .195. A group's share of its attainable correlation and its association at common reference margins answer different substantive questions. Optimising one against the other requires choosing which comparison a practitioner wants.
+
+## Literature and candidate adjustments
+
+Write $L_{ij}<0<U_{ij}$ for the attainable Pearson bounds of two nonconstant scored items with their observed margins. Write $W_{ij}=U_{ij}-L_{ij}$ and $d_{ij}=U_{ij}$ for $r_{ij}\ge0$, $d_{ij}=|L_{ij}|$ otherwise. The following formulas apply off the diagonal. Set each diagonal entry to one.
+
+| Method | Required information and operation | Interpretation or limitation |
+|---|---|---|
+| Raw Pearson | Score each item and calculate $S_0$ on common respondents. | Target is the correlation of the scores actually recorded. A common respondent matrix yields PSD. Pairwise deletion can break that guarantee. |
+| Range summaries C1–C4 | $C1=W/2$, $C2=(U^2+L^2)/2$, $C3=1-d^2$, $C4=1-d$. | These describe the feasible range or its active endpoint. “Divide by C1” is U3. The current factor comparison has U1 and U3. I found no separately defined U2 in the current notes or implementation. |
+| U1 and U3 | $r/W$ and $2r/W=r/C1$, respectively. | Both preserve sign and zero. U1 compresses distances relative to U3. U3 can exceed one in magnitude for asymmetric bounds. |
+| Sign-specific normalisation | $r/d$. Binary predecessors include $\phi/\phi_{\max}$ [@cure59-note; @dave91-phi]. @shih92-evaluating illustrate upper-bound scaling with positive examples. @shoj25-maximal gives both attainable endpoints for Likert scores. | Measures the fraction of the available association in the observed direction. Shojima's printed negative branch divides by the signed lower bound and returns a magnitude. The project divides by its absolute value and retains the sign. Pairwise endpoint saturation can force indefiniteness. |
+| Endpoint-linear or `tight_linear` | $2(r-L)/W-1$. | Sends the two endpoints to $-1,+1$. The midpoint of the feasible interval maps to zero. Under asymmetric margins this can turn independence into a nonzero entry or reverse a weak association's sign. |
+| Spearman | Compute Pearson on the item midranks on common respondents [@spea04-proof]. | A PSD benchmark for monotone association. For binary items with positive category frequencies the midranks are an increasing affine recoding, so this gives *exactly* Pearson. |
+| Polychoric or tetrachoric | Estimate two latent normal responses and their thresholds from each joint item table. The binary case is tetrachoric [@olss79-maximum]. | Targets a latent response correlation. For general polytomous items even $S_0$ plus univariate margins does not specify all the cell frequencies used in estimation. Separate fits can assemble into an indefinite matrix. |
+| Common-margin standardisation | Rescale each joint table to specified reference margins, preserving its odds ratios where the support permits, then compute Pearson [@most68-association]. | Targets an observed-score comparison under common margins. Useful for a subgroup or time comparison. Separate pairwise counterfactual tables still need a joint compatibility check before FA. |
+| Joint ordinal model | Estimate an ordinal factor or structural model with thresholds and a structured latent covariance [@muth84-general]. | A benchmark using the response data. An admissibly parameterised latent model yields coherent covariances. A comparison that supplies this method the true $q$ would give it an oracle advantage. |
+| Projection or shrinkage | Project an assembled matrix to the nearest correlation matrix under a declared distance [@high02-computing], or shrink toward a PD target [@high16-restoring]. | These address matrix feasibility. A nearest PSD matrix can be singular. A positive eigenvalue floor enforces invertibility and makes the perturbation measurable. |
+
+@fowl26-reassessing shows why changing the cutpoints used to record policy preferences can change a political comparison. @eijk15-risky show that ordinal data generated by one dimension can lead to over-dimensionalisation even with polychorics. @gron24-factor explain how assumptions about the underlying response distributions determine what the ordinal data identify. A gain under Gaussian thresholds and a loss under skewed factors are compatible findings.
+
+The direct predecessors for a methods paper are @garr13-new on ordinal parallel analysis, @debe16-comparing on smoothing and dimensionality assessment for ordered items, and @krac22-assessing on smoothing indefinite tetrachoric matrices. The latter already examine recovery of the correct dimension count and find often small gains from smoothing in their binary conditions. Simply repeating “try Pearson, try polychoric, then smooth” would duplicate the existing question. Shojima explicitly leaves the properties of the adjusted coefficient open [@shoj25-maximal, p. 522]. The narrower candidate contribution is to quantify what **attainable-bound adjustments** sacrifice to preserve coherent correlations and how much information about a weak real dimension survives.
+
+## A family of transformations, and a benchmark any frontier must beat
+
+Start with any candidate $A$ from the table. First consider $A_c=(1-c)I+cA$ with a **fixed** $0<c\le1$. For every rank $j$,
+
+$$
+\lambda_j(A_c)=1-c+c\,\lambda_j(A).
+$$
+
+The eigenvectors are unchanged. Apply that same transformation to every null matrix. The rank-specific null quantile undergoes exactly the same increasing affine change, so **every observed exceedance and the entire retained count are unchanged**. This is exact in arithmetic, for the component-based rule above. A fixed $c$ small enough makes every matrix PD if the candidate off-diagonals have a known bound $B$. For example, $c(p-1)B<1$ suffices by strict diagonal dominance. Exclude $c=0$, where the spectrum collapses to ties. This benchmark preserves correct decisions and wrong ones alike, while multiplying all off-diagonals by $c$. Reducing $c$ can destroy the meaning of a unit change in the coefficient and make structural loadings much smaller. A factor extraction based on a reduced diagonal, a common cutoff taken from another method, or a different $c$ chosen independently on each dataset need not share the invariance.
+
+In the project $S_{\mathrm{U1}}=(I+S_{\mathrm{U3}})/2$ for any set of marginal widths. Consequently U1 and U3 have identical method-calibrated parallel-analysis decisions even when their PSD rates differ. In December's two-factor runs both under-retained 1.25% and over-retained 31.25%. U1 was indefinite in 0%, U3 in 43.5%. The equality of their counts is an identity. The observed indefiniteness rates belong to this design. This also explains why a common external cutoff could distinguish the two in November.
+
+For a more general data-specific correction, write $A_m$ for the preliminary estimate and let positive weights $w_{ij}$ state which pairs one wants to preserve. A family with a well-defined target is
+
+$$
+S^{\ast}_{m,\epsilon}=
+\arg\min_{S=S^\top,\ \operatorname{diag}(S)=\mathbf1,\ S\succeq\epsilon I}
+\sum_{i<j} w_{ij}(s_{ij}-a_{m,ij})^2,\qquad 0<\epsilon<1 .
+$$
+
+The identity is feasible and the objective is strictly convex in the off-diagonal entries, so the solution is unique. The positive floor guarantees a valid, invertible correlation matrix, and the loss measures the pairwise changes it cost. Start with equal weights. Compare a fixed shrinkage, a nearest-matrix repair, and the earlier raw-to-adjusted path $(1-\alpha)S_0+\alpha A_m$. The last path need not preserve eigenvectors or PA decisions. State which procedures can use item marginals, pairwise tables, or the respondent data. A unit-diagonal PSD matrix describes some random vector. Realisability by ordinal variables with *these particular margins* is an additional constraint if the target is an observed-score distribution. Even for binary items with perfectly balanced margins, the attainable vectors of pairwise correlations form a polytope with its own compatibility constraints [@hube19-admissible].
+
+## Estimating a frontier with an unknown true dimension
+
+1. Give the simulated analyst the observed responses and reserve $q$ for scoring. Pair a one-factor generator with a two-factor generator that has a tunably weak second dimension. Impose identical item margins, vary the alignment between factor blocks and item skew, and include Gaussian and non-Gaussian latent responses. Repeat for two versus three factors. Apply every procedure to precisely the same simulated datasets.
+2. Define a score, for example the second eigenvalue minus its method-specific null cutoff, and sweep the decision threshold. For a genuine ROC comparison, declare “second dimension detected” under a single prespecified rule and estimate its probability under both the one- and two-factor generators. For higher $q$, choose whether detecting the next dimension requires earlier ranks to pass. State the action following fit failure, report its frequency and keep all replicates in the denominator.
+3. For each method and parameter setting, record false extra dimensions, missed dimensions, PD failures, minimum eigenvalue, conditioning, and distortion. Score off-diagonal RMSE against the named estimand. For a bound-normalised index also report the distance from its own pre-repair values. Score subspace error, plus the probability of a usable result with the right dimension. A downstream FA/SEM claim merits fitting that model and checking convergence and loading recovery.
+4. At a common false-positive rate and a maximum acceptable PD failure rate, compare power to detect the weak factor. Then compare the change in association required to achieve that power. A fixed procedure supplies one operating point. Tuning the repair amount or the decision threshold supplies several. Family A dominates family B on the chosen losses if every attainable B point is matched or improved on every loss by an attainable A point, with strict improvement as specified. Crossing curves imply a choice of priorities. Uniform superiority across data-generating conditions is a further claim. Tuning separately with knowledge of the true generating cell gives an oracle benchmark, not a rule an applied researcher can implement.
+5. Tune any data-adaptive rule on separate simulation draws and evaluate on held-out draws. Use paired Monte Carlo uncertainty within conditions and simultaneous uncertainty bands for a claim about an entire curve. A direct test for the paper is whether the joint tables add enough information beyond the margins to choose a procedure that improves on the best prespecified rule. The existing fixed-margin reversal makes that an open empirical question.
+
+## References
+
+::: {#refs}
+:::

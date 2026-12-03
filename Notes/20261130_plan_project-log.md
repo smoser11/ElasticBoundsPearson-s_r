@@ -54,9 +54,16 @@ The research content is in the other five consolidated documents (§8).
 | BES write-up as prose; introduction and literature review ("Problem 1" → "Problem 2"); the precedent for asymmetric stretching; footnote on the ordinal scope (Moss & Grønneberg) | 18 Jun 2026 | Cees | Open; the introduction now depends on D1 [HW; OM] |
 | Corrections to Cees's draft section (BES 2024 → 2019; C1's name; footnote 3) | 15 Oct 2026 | Cees | Not discussed on 23 Oct [OM] |
 | His own meeting summary; the Stouthard article; the missing-data check; cross-section comparisons and data; the reference for the dissertation on constraint (by Stefano Camettari's wife) | 23 Oct 2026 | Cees | Partly answered by the options memo of 11 Nov and an email of mid-November with three papers [SI] |
-| Literature on mechanical vs substantive effects, decomposition, and constraint; re-read Shojima and Fowler; screen candidate data | 23 Oct 2026 | Scott | Partly done (31 Oct memo; Miller & Stouthard and Eisinga read) [OM; SI] |
+| Literature on mechanical vs substantive effects, decomposition, and constraint | 23 Oct 2026 | Scott | Partly done (31 Oct memo; Miller & Stouthard and Eisinga read) [OM; SI] |
+| Re-read Shojima on proportions and missing data, and re-read Fowler | 23 Oct 2026 | Scott | Completed 30 Nov. The full-text findings are in `20261130_lit_literature-review.md` §§1 and 5. Cees's own missing-data check is still open. |
+| Screen BES comparisons under §7.3 of the 31 Oct memo | 23 Oct 2026 | Scott | First 2019 interest and gender comparisons complete. Green and Brexit Party liking versus propensity to vote warrant discussion. The before/after referendum comparison awaits 2016 panel microdata. See `20261130_trends_mechanical-substantive.md` §5.1. D4 remains open. |
+| Write a short ANES moral-issue example, correct the bound for negative correlations, and check robustness | 31 Oct 2026 memo | Scott | Conditional on agreement on D3. The existing November check covers the four-wave common pairs and the longer window. If adopted, use the sign-appropriate bound in each wave, distinguish sign crossings, and compare the balanced pairs, time windows, and results with and without gay-rights items. See the trends document §3.3. |
 | Not this project: send Cees the outline of the ESRC grant idea | 23 Oct 2026 | Scott | Open [MS; OM] |
 | Shelved: the copula-based "C function"; whether the critique covers all SEM with Likert items in political science | 18 Jun 2026 | — | Shelved [HW] |
+
+**Questions for the next discussion (30 Nov).** Where is the BES Internet Panel extract covering waves 8 and 9? Does self-described gender answer the intended subgroup question, or is a separate measure of sex needed? Do Scott and Cees agree to use the narrower ANES moral-issue finding as a worked example (D3)? No deadline has been agreed for these items.
+
+**Scott's brief for the next research discussion (2 December 2026).** Revisit the theoretical results and all strands in `Notes/` alongside the recent factor-recovery experiments. Scott will bring further ideas. For each proposed contribution, identify the closest published result, state precisely what the project would add, and look for a counterexample or an empirical comparison that could change the verdict. A useful new application, a theorem and a limit on what the data can identify are each worth considering on their own terms. Give a candid assessment if an idea is already known, too weak, or still untested. Novelty remains an open question.
 
 ## 4. Timeline
 

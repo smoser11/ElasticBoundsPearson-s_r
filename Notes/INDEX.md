@@ -15,6 +15,14 @@ Start here. `Notes/` holds only the project's current notes: **seven documents, 
 | `20261130_plan_project-log.md` | Where things stand, decisions D1–D8, homework, timeline, corrections, the meetings and correspondence index, housekeeping |
 | `20261130_multi_contested-points.md` | The fourteen points (C1–C14) on which earlier notes contradict each other, with both sides and where each is discussed |
 
+The matrix strand also has a [3 December research note](20261203_matrix_adjustments-frontiers.qmd) on method-specific parallel analysis, the feasibility of pairwise corrections, and trade-offs in recovering latent dimensions. Its [bibliography](20261203_matrix_adjustments-frontiers.bib) is self-contained.
+
+The [matrix research ideas to-do list](20261203_matrix_research-ideas.md) records the proposed fitted-factor comparisons, a sharp worst-case shrinkage bound, and the question for discussion with Cees.
+
+The [fixed-margin sweep of the two adjustment paths](20261203_matrix_path-sweep.md) compares factor counts and loading directions and traces the empirical trade-offs for one, two and three generating factors.
+
+The [frontiers by dimension and category count](20261203_matrix_category-frontiers.md) compare 5-, 7- and 11-category batteries and their mixtures, with a separate view of each type of item pair.
+
 **Shared conventions.**
 
 - **Citations:** every statement cites its source note. Published works use Better BibTeX keys from the master bib, and works not yet read are marked.

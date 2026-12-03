@@ -1,0 +1,12 @@
+BES 2019 v25-v36: 66 pairwise-complete correlations; pair N ranges from 3404 to 3817.
+t = fraction of sign-specific adjustment; RMS and maximum are over 66 pairs.
+   t min_eigenvalue second_eigenvalue condition_number rms_from_raw
+ 0.0       0.495751           1.94508          5.62638    0.0000000
+ 0.5       0.463503           1.98373          6.25292    0.0117520
+ 1.0       0.429829           2.02277          6.99703    0.0235041
+ max_change_from_raw
+           0.0000000
+           0.0326032
+           0.0652065
+Both endpoints clear .02. Convexity gives t_max = 1 and zero minimum repair for the split matrix.
+Largest change: v35/v36, raw 0.4703, split 0.5355.

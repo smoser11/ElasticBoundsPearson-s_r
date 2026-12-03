@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-03">
+
+<title>Ordinal correlation matrices and the price of recovering a dimension</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="20261203_matrix_adjustments-frontiers_files/libs/clipboard/clipboard.min.js"></script>
+<script src="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/popper.min.js"></script>
+<script src="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/anchor.min.js"></script>
+<link href="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="20261203_matrix_adjustments-frontiers_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="20261203_matrix_adjustments-frontiers_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="20261203_matrix_adjustments-frontiers_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="20261203_matrix_adjustments-frontiers_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#which-trade-off-survives-calibration" id="toc-which-trade-off-survives-calibration" class="nav-link active" data-scroll-target="#which-trade-off-survives-calibration">Which trade-off survives calibration?</a></li>
+  <li><a href="#calibrating-parallel-analysis-separately-for-each-procedure" id="toc-calibrating-parallel-analysis-separately-for-each-procedure" class="nav-link" data-scroll-target="#calibrating-parallel-analysis-separately-for-each-procedure">Calibrating parallel analysis separately for each procedure</a></li>
+  <li><a href="#what-happens-when-the-smallest-eigenvalue-crosses-zero" id="toc-what-happens-when-the-smallest-eigenvalue-crosses-zero" class="nav-link" data-scroll-target="#what-happens-when-the-smallest-eigenvalue-crosses-zero">What happens when the smallest eigenvalue crosses zero?</a></li>
+  <li><a href="#what-the-simulations-already-show" id="toc-what-the-simulations-already-show" class="nav-link" data-scroll-target="#what-the-simulations-already-show">What the simulations already show</a></li>
+  <li><a href="#literature-and-candidate-adjustments" id="toc-literature-and-candidate-adjustments" class="nav-link" data-scroll-target="#literature-and-candidate-adjustments">Literature and candidate adjustments</a></li>
+  <li><a href="#a-family-of-transformations-and-a-benchmark-any-frontier-must-beat" id="toc-a-family-of-transformations-and-a-benchmark-any-frontier-must-beat" class="nav-link" data-scroll-target="#a-family-of-transformations-and-a-benchmark-any-frontier-must-beat">A family of transformations, and a benchmark any frontier must beat</a></li>
+  <li><a href="#estimating-a-frontier-with-an-unknown-true-dimension" id="toc-estimating-a-frontier-with-an-unknown-true-dimension" class="nav-link" data-scroll-target="#estimating-a-frontier-with-an-unknown-true-dimension">Estimating a frontier with an unknown true dimension</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ordinal correlation matrices and the price of recovering a dimension</h1>
+<p class="subtitle lead">A research note for the ElasticBounds project</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">3 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="which-trade-off-survives-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="which-trade-off-survives-calibration">Which trade-off survives calibration?</h2>
+<p>Suppose <span class="math inline">\(q\)</span> latent factors generate <span class="math inline">\(p\)</span> ordinal items. Let <span class="math inline">\(S_0\)</span> be the ordinary Pearson matrix of the scored responses on a common set of respondents. These are zero-order correlations. Each candidate procedure produces a symmetric matrix <span class="math inline">\(A\)</span> with ones on its diagonal. We want a dimension decision, an admissible input to factor analysis or SEM, and interpretable pairwise coefficients. These objectives can part company.</p>
+<p>For the component-eigenvalue parallel analysis used in this project, <strong>one can guarantee positive definiteness and preserve every dimension decision</strong> by shrinking the whole matrix towards the identity by the same fixed amount on observed and null data. Under that rule the price is paid in the size of the coefficients. It can be large. A frontier with just two axes, correct count and positive definiteness, would give full credit even to procedures that attenuate every association almost to zero.</p>
+</section>
+<section id="calibrating-parallel-analysis-separately-for-each-procedure" class="level2">
+<h2 class="anchored" data-anchor-id="calibrating-parallel-analysis-separately-for-each-procedure">Calibrating parallel analysis separately for each procedure</h2>
+<ol type="1">
+<li>Independently shuffle the respondent order within each item. This keeps all the item frequencies, including ties and opposite skews, and destroys between-item association in the permutation distribution. Use the <em>same</em> shuffled datasets for all methods.</li>
+<li>On every shuffle, repeat the procedure used to make the observed matrix. For Pearson compute Pearson again. For a polychoric analysis re-estimate the polychorics. For a sign-specific adjustment recompute the correlations and apply the signed denominators. If the procedure includes estimation, smoothing or choosing a method after inspecting the data, repeat that step too.</li>
+<li>Sort the eigenvalues within each matrix. For method <span class="math inline">\(m\)</span> and rank <span class="math inline">\(j\)</span>, take the 95th percentile of that method’s <span class="math inline">\(j\)</span>th null eigenvalue. Starting at the largest, retain consecutive observed eigenvalues strictly exceeding their matched cutoffs. Stop at the first failure.</li>
+</ol>
+<p>The December script used 200 permutations, 600 respondents and 12 three-category items. The item counts were fixed across all 1,000 simulated datasets, so the same cutoff table could be reused. These entries come from rerunning the null section of the <a href="../R/checks/20261202_matrix_factor-recovery.R">2 December check</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eigenvalue rank</th>
+<th style="text-align: right;">Pearson</th>
+<th style="text-align: right;">U1</th>
+<th style="text-align: right;">U3</th>
+<th style="text-align: right;">Sign-specific</th>
+<th style="text-align: right;">Endpoint-linear</th>
+<th style="text-align: right;">Polychoric</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First</td>
+<td style="text-align: right;">1.293</td>
+<td style="text-align: right;">1.241</td>
+<td style="text-align: right;">1.482</td>
+<td style="text-align: right;">1.913</td>
+<td style="text-align: right;">2.111</td>
+<td style="text-align: right;">1.574</td>
+</tr>
+<tr class="even">
+<td>Second</td>
+<td style="text-align: right;">1.212</td>
+<td style="text-align: right;">1.174</td>
+<td style="text-align: right;">1.349</td>
+<td style="text-align: right;">1.670</td>
+<td style="text-align: right;">1.964</td>
+<td style="text-align: right;">1.401</td>
+</tr>
+</tbody>
+</table>
+<p>For example, a second eigenvalue of 1.30 clears the Pearson cutoff and falls below the polychoric cutoff, assuming the first eigenvalue already cleared its own cutoff. The full-independence null is a reference distribution for the retention rule. Calling the cutoff “95%” does not establish a 5% test for a second factor when one real factor already exists. That error rate must be measured on one-factor data. When the input is indefinite, the spectrum can still be computed. A count obtained this way records what the eigenvalue rule says. Record separately whether the intended factor model could be fitted.</p>
+<p>The November check used a common reference from Gaussian Pearson matrices. The December check calibrated each of the six base methods. Its exploratory fallback, “polychoric if PD, otherwise Pearson”, inherited the cutoff of the selected method. A prospective evaluation should calibrate that entire selection rule. The designs also changed between months, so comparing the two sets of rates does not isolate calibration. For the basis of parallel analysis, permutation references and ordinal implementations, see <span class="citation" data-cites="horn65-rationale buja92-remarks garr13-new">(<a href="#ref-horn65-rationale" role="doc-biblioref">Horn 1965</a>; <a href="#ref-buja92-remarks" role="doc-biblioref">Buja and Eyuboglu 1992</a>; <a href="#ref-garr13-new" role="doc-biblioref">Garrido, Abad, and Ponsoda 2013</a>)</span>.</p>
+</section>
+<section id="what-happens-when-the-smallest-eigenvalue-crosses-zero" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-when-the-smallest-eigenvalue-crosses-zero">What happens when the smallest eigenvalue crosses zero?</h2>
+<p>For a real symmetric matrix, positive semidefiniteness (PSD) means <span class="math inline">\(\lambda_{\min}\geq0\)</span>, positive definiteness (PD) means <span class="math inline">\(\lambda_{\min}&gt;0\)</span>, and singularity means <span class="math inline">\(\min_j|\lambda_j|=0\)</span>. A negative eigenvalue gives a contrast with negative implied variance and rules out a covariance interpretation. An inverse exists whenever every eigenvalue is nonzero. In numerical work report the tolerance, the smallest signed eigenvalue, and the smallest absolute eigenvalue or the condition number. A positive but very small eigenvalue can make inversion unstable.</p>
+<p>Here is an example in which every adjusted entry comes from the <strong>same four respondents</strong>. Their responses to <span class="math inline">\((A,B,C)\)</span> are <span class="math inline">\((1,1,0)\)</span>, <span class="math inline">\((0,1,1)\)</span>, <span class="math inline">\((0,1,0)\)</span> and <span class="math inline">\((0,0,0)\)</span>. The positive rates are <span class="math inline">\((1/4,3/4,1/4)\)</span>. The observed correlations for <span class="math inline">\(AB\)</span> and <span class="math inline">\(BC\)</span> attain their upper bounds, <span class="math inline">\(1/3\)</span>. The <span class="math inline">\(AC\)</span> correlation attains its lower bound, <span class="math inline">\(-1/3\)</span>. Dividing each observed <span class="math inline">\(r\)</span> by its attainable magnitude gives</p>
+<p><span class="math display">\[
+S_0=\begin{pmatrix}1&amp;1/3&amp;-1/3\\1/3&amp;1&amp;1/3\\-1/3&amp;1/3&amp;1\end{pmatrix},
+\qquad
+A_{\rm split}=\begin{pmatrix}1&amp;1&amp;-1\\1&amp;1&amp;1\\-1&amp;1&amp;1\end{pmatrix}.
+\]</span></p>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are perfectly positively correlated and so are <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, then <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> must also be perfectly positively correlated. The pairwise corrections demand the opposite. For <span class="math inline">\(S_\alpha=(1-\alpha)S_0+\alpha A_{\rm split}\)</span>, the smallest eigenvalue is <span class="math inline">\((1-4\alpha)/3\)</span>. It equals zero at <span class="math inline">\(\alpha=1/4\)</span>. For <span class="math inline">\(1/4&lt;\alpha\leq1\)</span> the matrix is indefinite and invertible. At full adjustment its eigenvalues are <span class="math inline">\(2,2,-1\)</span>.</p>
+<p>There is also a quantitative limit here. For any unit-diagonal PSD matrix, the variance of the contrast <span class="math inline">\((1,-1,1)\)</span> gives <span class="math inline">\(s_{AB}+s_{BC}-s_{AC}\leq3/2\)</span>. At least one of these three requested signed magnitudes must therefore fall to <span class="math inline">\(1/2\)</span> or below. The equal-magnitude solution attains <span class="math inline">\(1/2\)</span> on the PSD boundary. This supplies an observable lower bound on the adjustment sacrificed to achieve compatibility in this example. The same inequality can flag incompatible triples in a larger matrix. Passing every triple check still leaves higher-dimensional constraints to check.</p>
+</section>
+<section id="what-the-simulations-already-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-simulations-already-show">What the simulations already show</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Project result</th>
+<th>Why a comparison based on correct counts would miss it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can a method suppress false factors by suppressing real ones?</td>
+<td>In December, raw Pearson over-retained for 98.5% of the one-factor data and polychoric for 0%. With three true factors, they under-retained for 68% and 77.75% respectively.</td>
+<td>False-positive control and sensitivity to a weak real factor are distinct. A method that always returns one dimension would excel at the first.</td>
+</tr>
+<tr class="even">
+<td>Does estimating correlations well produce an admissible matrix?</td>
+<td>In November’s 900 one-factor datasets, polychoric versus U3 had mean off-diagonal RMSE of .053 versus .115 against the generating latent correlations. The corresponding indefinite rates were 11.7% versus 6.8%, and over-retention rates were 4.6% versus 18.7%.</td>
+<td>Polychoric did better on two objectives, U3 on the third. The latent Gaussian generator gives the polychoric model a favourable target.</td>
+</tr>
+<tr class="odd">
+<td>Does a usable answer recover the right directions?</td>
+<td>With three factors in December, Pearson returned a PD matrix and the correct count in 30.5% of datasets, polychoric in 19.25%. Among their respective successes, median cosines of the largest principal angle with the true loading space were .907 and .945.</td>
+<td>A method can recover the loading space well on a smaller, different subset. Report coverage and conditional accuracy together. Also compare subspaces on shared successes.</td>
+</tr>
+<tr class="even">
+<td>Can univariate margins select the procedure for a researcher who does not know <span class="math inline">\(q\)</span>?</td>
+<td>Under two skewed factors with identical item frequencies across conditions, Pearson versus polychoric had PD-and-correct rates of 96% versus 56% when the factor blocks aligned with item skew. When the blocks cut across item skew the rates were 74% versus 95%. Each cell contains 100 datasets.</td>
+<td>A rule observing only those margins must make the same choice for both designs. The observed joint responses may still inform a rule. These cells supply a test of such a rule.</td>
+</tr>
+</tbody>
+</table>
+<p>The November results come from the <a href="../R/checks/20261119_matrix_fa-transforms_output.txt">transform comparison</a> and the December results from the <a href="../R/checks/20261202_matrix_factor-recovery_output.txt">factor-recovery comparison</a>. The December count is an eigenvalue decision used to estimate the number of generating factors. Factor recovery in a fitted common-factor model remains a separate empirical question.</p>
+<p>Two other outcomes already examined matter for a differently framed paper. The <a href="20261130_infer_inference-simulation.md">inference simulations</a> show that near-nominal <em>total</em> rejection can conceal severe directional imbalance with strongly opposed binary margins. Report positive- and negative-tail size and power if proposing an inferential correction. The <a href="20261130_trends_mechanical-substantive.md">trends comparison</a> documents a constructed table where changing margins while preserving the local odds ratios moves Pearson <span class="math inline">\(r\)</span> from .604 to .195. A group’s share of its attainable correlation and its association at common reference margins answer different substantive questions. Optimising one against the other requires choosing which comparison a practitioner wants.</p>
+</section>
+<section id="literature-and-candidate-adjustments" class="level2">
+<h2 class="anchored" data-anchor-id="literature-and-candidate-adjustments">Literature and candidate adjustments</h2>
+<p>Write <span class="math inline">\(L_{ij}&lt;0&lt;U_{ij}\)</span> for the attainable Pearson bounds of two nonconstant scored items with their observed margins. Write <span class="math inline">\(W_{ij}=U_{ij}-L_{ij}\)</span> and <span class="math inline">\(d_{ij}=U_{ij}\)</span> for <span class="math inline">\(r_{ij}\ge0\)</span>, <span class="math inline">\(d_{ij}=|L_{ij}|\)</span> otherwise. The following formulas apply off the diagonal. Set each diagonal entry to one.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Required information and operation</th>
+<th>Interpretation or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw Pearson</td>
+<td>Score each item and calculate <span class="math inline">\(S_0\)</span> on common respondents.</td>
+<td>Target is the correlation of the scores actually recorded. A common respondent matrix yields PSD. Pairwise deletion can break that guarantee.</td>
+</tr>
+<tr class="even">
+<td>Range summaries C1–C4</td>
+<td><span class="math inline">\(C1=W/2\)</span>, <span class="math inline">\(C2=(U^2+L^2)/2\)</span>, <span class="math inline">\(C3=1-d^2\)</span>, <span class="math inline">\(C4=1-d\)</span>.</td>
+<td>These describe the feasible range or its active endpoint. “Divide by C1” is U3. The current factor comparison has U1 and U3. I found no separately defined U2 in the current notes or implementation.</td>
+</tr>
+<tr class="odd">
+<td>U1 and U3</td>
+<td><span class="math inline">\(r/W\)</span> and <span class="math inline">\(2r/W=r/C1\)</span>, respectively.</td>
+<td>Both preserve sign and zero. U1 compresses distances relative to U3. U3 can exceed one in magnitude for asymmetric bounds.</td>
+</tr>
+<tr class="even">
+<td>Sign-specific normalisation</td>
+<td><span class="math inline">\(r/d\)</span>. Binary predecessors include <span class="math inline">\(\phi/\phi_{\max}\)</span> <span class="citation" data-cites="cure59-note dave91-phi">(<a href="#ref-cure59-note" role="doc-biblioref">Cureton 1959</a>; <a href="#ref-dave91-phi" role="doc-biblioref">Davenport and El-Sanhurry 1991</a>)</span>. <span class="citation" data-cites="shih92-evaluating">Shih and Huang (<a href="#ref-shih92-evaluating" role="doc-biblioref">1992</a>)</span> illustrate upper-bound scaling with positive examples. <span class="citation" data-cites="shoj25-maximal">Shojima (<a href="#ref-shoj25-maximal" role="doc-biblioref">2025</a>)</span> gives both attainable endpoints for Likert scores.</td>
+<td>Measures the fraction of the available association in the observed direction. Shojima’s printed negative branch divides by the signed lower bound and returns a magnitude. The project divides by its absolute value and retains the sign. Pairwise endpoint saturation can force indefiniteness.</td>
+</tr>
+<tr class="odd">
+<td>Endpoint-linear or <code>tight_linear</code></td>
+<td><span class="math inline">\(2(r-L)/W-1\)</span>.</td>
+<td>Sends the two endpoints to <span class="math inline">\(-1,+1\)</span>. The midpoint of the feasible interval maps to zero. Under asymmetric margins this can turn independence into a nonzero entry or reverse a weak association’s sign.</td>
+</tr>
+<tr class="even">
+<td>Spearman</td>
+<td>Compute Pearson on the item midranks on common respondents <span class="citation" data-cites="spea04-proof">(<a href="#ref-spea04-proof" role="doc-biblioref">Spearman 1904</a>)</span>.</td>
+<td>A PSD benchmark for monotone association. For binary items with positive category frequencies the midranks are an increasing affine recoding, so this gives <em>exactly</em> Pearson.</td>
+</tr>
+<tr class="odd">
+<td>Polychoric or tetrachoric</td>
+<td>Estimate two latent normal responses and their thresholds from each joint item table. The binary case is tetrachoric <span class="citation" data-cites="olss79-maximum">(<a href="#ref-olss79-maximum" role="doc-biblioref">Olsson 1979</a>)</span>.</td>
+<td>Targets a latent response correlation. For general polytomous items even <span class="math inline">\(S_0\)</span> plus univariate margins does not specify all the cell frequencies used in estimation. Separate fits can assemble into an indefinite matrix.</td>
+</tr>
+<tr class="even">
+<td>Common-margin standardisation</td>
+<td>Rescale each joint table to specified reference margins, preserving its odds ratios where the support permits, then compute Pearson <span class="citation" data-cites="most68-association">(<a href="#ref-most68-association" role="doc-biblioref">Mosteller 1968</a>)</span>.</td>
+<td>Targets an observed-score comparison under common margins. Useful for a subgroup or time comparison. Separate pairwise counterfactual tables still need a joint compatibility check before FA.</td>
+</tr>
+<tr class="odd">
+<td>Joint ordinal model</td>
+<td>Estimate an ordinal factor or structural model with thresholds and a structured latent covariance <span class="citation" data-cites="muth84-general">(<a href="#ref-muth84-general" role="doc-biblioref">Muthén 1984</a>)</span>.</td>
+<td>A benchmark using the response data. An admissibly parameterised latent model yields coherent covariances. A comparison that supplies this method the true <span class="math inline">\(q\)</span> would give it an oracle advantage.</td>
+</tr>
+<tr class="even">
+<td>Projection or shrinkage</td>
+<td>Project an assembled matrix to the nearest correlation matrix under a declared distance <span class="citation" data-cites="high02-computing">(<a href="#ref-high02-computing" role="doc-biblioref">Higham 2002</a>)</span>, or shrink toward a PD target <span class="citation" data-cites="high16-restoring">(<a href="#ref-high16-restoring" role="doc-biblioref">Higham, Strabić, and Šego 2016</a>)</span>.</td>
+<td>These address matrix feasibility. A nearest PSD matrix can be singular. A positive eigenvalue floor enforces invertibility and makes the perturbation measurable.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="citation" data-cites="fowl26-reassessing">Fowler (<a href="#ref-fowl26-reassessing" role="doc-biblioref">2026</a>)</span> shows why changing the cutpoints used to record policy preferences can change a political comparison. <span class="citation" data-cites="eijk15-risky">Eijk and Rose (<a href="#ref-eijk15-risky" role="doc-biblioref">2015</a>)</span> show that ordinal data generated by one dimension can lead to over-dimensionalisation even with polychorics. <span class="citation" data-cites="gron24-factor">Grønneberg and Foldnes (<a href="#ref-gron24-factor" role="doc-biblioref">2024</a>)</span> explain how assumptions about the underlying response distributions determine what the ordinal data identify. A gain under Gaussian thresholds and a loss under skewed factors are compatible findings.</p>
+<p>The direct predecessors for a methods paper are <span class="citation" data-cites="garr13-new">Garrido, Abad, and Ponsoda (<a href="#ref-garr13-new" role="doc-biblioref">2013</a>)</span> on ordinal parallel analysis, <span class="citation" data-cites="debe16-comparing">Debelak and Tran (<a href="#ref-debe16-comparing" role="doc-biblioref">2016</a>)</span> on smoothing and dimensionality assessment for ordered items, and <span class="citation" data-cites="krac22-assessing">Kracht and Waller (<a href="#ref-krac22-assessing" role="doc-biblioref">2022</a>)</span> on smoothing indefinite tetrachoric matrices. The latter already examine recovery of the correct dimension count and find often small gains from smoothing in their binary conditions. Simply repeating “try Pearson, try polychoric, then smooth” would duplicate the existing question. Shojima explicitly leaves the properties of the adjusted coefficient open <span class="citation" data-cites="shoj25-maximal">(<a href="#ref-shoj25-maximal" role="doc-biblioref">Shojima 2025, 522</a>)</span>. The narrower candidate contribution is to quantify what <strong>attainable-bound adjustments</strong> sacrifice to preserve coherent correlations and how much information about a weak real dimension survives.</p>
+</section>
+<section id="a-family-of-transformations-and-a-benchmark-any-frontier-must-beat" class="level2">
+<h2 class="anchored" data-anchor-id="a-family-of-transformations-and-a-benchmark-any-frontier-must-beat">A family of transformations, and a benchmark any frontier must beat</h2>
+<p>Start with any candidate <span class="math inline">\(A\)</span> from the table. First consider <span class="math inline">\(A_c=(1-c)I+cA\)</span> with a <strong>fixed</strong> <span class="math inline">\(0&lt;c\le1\)</span>. For every rank <span class="math inline">\(j\)</span>,</p>
+<p><span class="math display">\[
+\lambda_j(A_c)=1-c+c\,\lambda_j(A).
+\]</span></p>
+<p>The eigenvectors are unchanged. Apply that same transformation to every null matrix. The rank-specific null quantile undergoes exactly the same increasing affine change, so <strong>every observed exceedance and the entire retained count are unchanged</strong>. This is exact in arithmetic, for the component-based rule above. A fixed <span class="math inline">\(c\)</span> small enough makes every matrix PD if the candidate off-diagonals have a known bound <span class="math inline">\(B\)</span>. For example, <span class="math inline">\(c(p-1)B&lt;1\)</span> suffices by strict diagonal dominance. Exclude <span class="math inline">\(c=0\)</span>, where the spectrum collapses to ties. This benchmark preserves correct decisions and wrong ones alike, while multiplying all off-diagonals by <span class="math inline">\(c\)</span>. Reducing <span class="math inline">\(c\)</span> can destroy the meaning of a unit change in the coefficient and make structural loadings much smaller. A factor extraction based on a reduced diagonal, a common cutoff taken from another method, or a different <span class="math inline">\(c\)</span> chosen independently on each dataset need not share the invariance.</p>
+<p>In the project <span class="math inline">\(S_{\mathrm{U1}}=(I+S_{\mathrm{U3}})/2\)</span> for any set of marginal widths. Consequently U1 and U3 have identical method-calibrated parallel-analysis decisions even when their PSD rates differ. In December’s two-factor runs both under-retained 1.25% and over-retained 31.25%. U1 was indefinite in 0%, U3 in 43.5%. The equality of their counts is an identity. The observed indefiniteness rates belong to this design. This also explains why a common external cutoff could distinguish the two in November.</p>
+<p>For a more general data-specific correction, write <span class="math inline">\(A_m\)</span> for the preliminary estimate and let positive weights <span class="math inline">\(w_{ij}\)</span> state which pairs one wants to preserve. A family with a well-defined target is</p>
+<p><span class="math display">\[
+S^{\ast}_{m,\epsilon}=
+\arg\min_{S=S^\top,\ \operatorname{diag}(S)=\mathbf1,\ S\succeq\epsilon I}
+\sum_{i&lt;j} w_{ij}(s_{ij}-a_{m,ij})^2,\qquad 0&lt;\epsilon&lt;1 .
+\]</span></p>
+<p>The identity is feasible and the objective is strictly convex in the off-diagonal entries, so the solution is unique. The positive floor guarantees a valid, invertible correlation matrix, and the loss measures the pairwise changes it cost. Start with equal weights. Compare a fixed shrinkage, a nearest-matrix repair, and the earlier raw-to-adjusted path <span class="math inline">\((1-\alpha)S_0+\alpha A_m\)</span>. The last path need not preserve eigenvectors or PA decisions. State which procedures can use item marginals, pairwise tables, or the respondent data. A unit-diagonal PSD matrix describes some random vector. Realisability by ordinal variables with <em>these particular margins</em> is an additional constraint if the target is an observed-score distribution. Even for binary items with perfectly balanced margins, the attainable vectors of pairwise correlations form a polytope with its own compatibility constraints <span class="citation" data-cites="hube19-admissible">(<a href="#ref-hube19-admissible" role="doc-biblioref">Huber and Marić 2019</a>)</span>.</p>
+</section>
+<section id="estimating-a-frontier-with-an-unknown-true-dimension" class="level2">
+<h2 class="anchored" data-anchor-id="estimating-a-frontier-with-an-unknown-true-dimension">Estimating a frontier with an unknown true dimension</h2>
+<ol type="1">
+<li>Give the simulated analyst the observed responses and reserve <span class="math inline">\(q\)</span> for scoring. Pair a one-factor generator with a two-factor generator that has a tunably weak second dimension. Impose identical item margins, vary the alignment between factor blocks and item skew, and include Gaussian and non-Gaussian latent responses. Repeat for two versus three factors. Apply every procedure to precisely the same simulated datasets.</li>
+<li>Define a score, for example the second eigenvalue minus its method-specific null cutoff, and sweep the decision threshold. For a genuine ROC comparison, declare “second dimension detected” under a single prespecified rule and estimate its probability under both the one- and two-factor generators. For higher <span class="math inline">\(q\)</span>, choose whether detecting the next dimension requires earlier ranks to pass. State the action following fit failure, report its frequency and keep all replicates in the denominator.</li>
+<li>For each method and parameter setting, record false extra dimensions, missed dimensions, PD failures, minimum eigenvalue, conditioning, and distortion. Score off-diagonal RMSE against the named estimand. For a bound-normalised index also report the distance from its own pre-repair values. Score subspace error, plus the probability of a usable result with the right dimension. A downstream FA/SEM claim merits fitting that model and checking convergence and loading recovery.</li>
+<li>At a common false-positive rate and a maximum acceptable PD failure rate, compare power to detect the weak factor. Then compare the change in association required to achieve that power. A fixed procedure supplies one operating point. Tuning the repair amount or the decision threshold supplies several. Family A dominates family B on the chosen losses if every attainable B point is matched or improved on every loss by an attainable A point, with strict improvement as specified. Crossing curves imply a choice of priorities. Uniform superiority across data-generating conditions is a further claim. Tuning separately with knowledge of the true generating cell gives an oracle benchmark, not a rule an applied researcher can implement.</li>
+<li>Tune any data-adaptive rule on separate simulation draws and evaluate on held-out draws. Use paired Monte Carlo uncertainty within conditions and simultaneous uncertainty bands for a claim about an entire curve. A direct test for the paper is whether the joint tables add enough information beyond the margins to choose a procedure that improves on the best prespecified rule. The existing fixed-margin reversal makes that an open empirical question.</li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-buja92-remarks" class="csl-entry" role="listitem">
+Buja, Andreas, and Nermin Eyuboglu. 1992. <span>‘Remarks on Parallel Analysis’</span>. <em>Multivariate Behavioral Research</em> 27 (4): 509–40. <a href="https://doi.org/10.1207/s15327906mbr2704_2">https://doi.org/10.1207/s15327906mbr2704_2</a>.
+</div>
+<div id="ref-cure59-note" class="csl-entry" role="listitem">
+Cureton, Edward E. 1959. <span>‘Note on <span><span class="math inline">\(\varphi\)</span></span>/<span><span class="math inline">\(\varphi\)</span></span><span><sub>max</sub></span>’</span>. <em>Psychometrika</em> 24 (1): 89–91. <a href="https://doi.org/10.1007/BF02289765">https://doi.org/10.1007/BF02289765</a>.
+</div>
+<div id="ref-dave91-phi" class="csl-entry" role="listitem">
+Davenport, Ernest C., Jr., and Nader A. El-Sanhurry. 1991. <span>‘Phi/<span>Phimax</span>: <span>Review</span> and <span>Synthesis</span>’</span>. <em>Educational and Psychological Measurement</em> 51 (4): 821–28. <a href="https://doi.org/10.1177/001316449105100403">https://doi.org/10.1177/001316449105100403</a>.
+</div>
+<div id="ref-debe16-comparing" class="csl-entry" role="listitem">
+Debelak, Rudolf, and Ulrich S. Tran. 2016. <span>‘Comparing the Effects of Different Smoothing Algorithms on the Assessment of Dimensionality of Ordered Categorical Items with Parallel Analysis’</span>. <em>PLOS ONE</em> 11 (2): e0148143. <a href="https://doi.org/10.1371/journal.pone.0148143">https://doi.org/10.1371/journal.pone.0148143</a>.
+</div>
+<div id="ref-eijk15-risky" class="csl-entry" role="listitem">
+Eijk, Cees van der, and Jonathan Rose. 2015. <span>‘Risky <span>Business</span>: <span>Factor Analysis</span> of <span>Survey Data</span> – <span>Assessing</span> the <span>Probability</span> of <span>Incorrect Dimensionalisation</span>’</span>. <em>PLoS ONE</em> 10 (3): e0118900. <a href="https://doi.org/10.1371/journal.pone.0118900">https://doi.org/10.1371/journal.pone.0118900</a>.
+</div>
+<div id="ref-fowl26-reassessing" class="csl-entry" role="listitem">
+Fowler, Anthony. 2026. <span>‘Reassessing <span>Extremism</span>, <span>Polarization</span>, and <span>Constraint</span> with <span>Continuous Policy Questions</span>’</span>. <em>Political Behavior</em>. <a href="https://doi.org/10.1007/s11109-025-10111-w">https://doi.org/10.1007/s11109-025-10111-w</a>.
+</div>
+<div id="ref-garr13-new" class="csl-entry" role="listitem">
+Garrido, Luis Eduardo, Francisco José Abad, and Vicente Ponsoda. 2013. <span>‘A New Look at <span>Horn</span>’s Parallel Analysis with Ordinal Variables.’</span> <em>Psychological Methods</em> 18 (4): 454–74. <a href="https://doi.org/10.1037/a0030005">https://doi.org/10.1037/a0030005</a>.
+</div>
+<div id="ref-gron24-factor" class="csl-entry" role="listitem">
+Grønneberg, Steffen, and Njål Foldnes. 2024. <span>‘Factor Analyzing Ordinal Items Requires Substantive Knowledge of Response Marginals.’</span> <em>Psychological Methods</em> 29 (1): 65–87. <a href="https://doi.org/10.1037/met0000495">https://doi.org/10.1037/met0000495</a>.
+</div>
+<div id="ref-high02-computing" class="csl-entry" role="listitem">
+Higham, Nicholas J. 2002. <span>‘Computing the Nearest Correlation Matrix—a Problem from Finance’</span>. <em>IMA Journal of Numerical Analysis</em> 22 (3): 329–43. <a href="https://doi.org/10.1093/imanum/22.3.329">https://doi.org/10.1093/imanum/22.3.329</a>.
+</div>
+<div id="ref-high16-restoring" class="csl-entry" role="listitem">
+Higham, Nicholas J., Nataša Strabić, and Vedran Šego. 2016. <span>‘Restoring Definiteness via Shrinking, with an Application to Correlation Matrices with a Fixed Block’</span>. <em>SIAM Review</em> 58 (2): 245–63. <a href="https://doi.org/10.1137/140996112">https://doi.org/10.1137/140996112</a>.
+</div>
+<div id="ref-horn65-rationale" class="csl-entry" role="listitem">
+Horn, John L. 1965. <span>‘A Rationale and Test for the Number of Factors in Factor Analysis’</span>. <em>Psychometrika</em> 30 (2): 179–85. <a href="https://doi.org/10.1007/BF02289447">https://doi.org/10.1007/BF02289447</a>.
+</div>
+<div id="ref-hube19-admissible" class="csl-entry" role="listitem">
+Huber, Mark, and Nevena Marić. 2019. <span>‘Admissible <span>Bernoulli</span> Correlations’</span>. <em>Journal of Statistical Distributions and Applications</em> 6: 2. <a href="https://doi.org/10.1186/s40488-019-0091-5">https://doi.org/10.1186/s40488-019-0091-5</a>.
+</div>
+<div id="ref-krac22-assessing" class="csl-entry" role="listitem">
+Kracht, Justin D., and Niels G. Waller. 2022. <span>‘Assessing Dimensionality in Non-Positive Definite Tetrachoric Correlation Matrices: Does Matrix Smoothing Help?’</span> <em>Multivariate Behavioral Research</em> 57 (2-3): 385–407. <a href="https://doi.org/10.1080/00273171.2020.1859350">https://doi.org/10.1080/00273171.2020.1859350</a>.
+</div>
+<div id="ref-most68-association" class="csl-entry" role="listitem">
+Mosteller, Frederick. 1968. <span>‘Association and <span>Estimation</span> in <span>Contingency Tables</span>’</span>. <em>Journal of the American Statistical Association</em> 63 (321): 1–28. <a href="https://doi.org/10.1080/01621459.1968.11009219">https://doi.org/10.1080/01621459.1968.11009219</a>.
+</div>
+<div id="ref-muth84-general" class="csl-entry" role="listitem">
+Muthén, Bengt. 1984. <span>‘A General Structural Equation Model with Dichotomous, Ordered Categorical, and Continuous Latent Variable Indicators’</span>. <em>Psychometrika</em> 49 (1): 115–32. <a href="https://doi.org/10.1007/BF02294210">https://doi.org/10.1007/BF02294210</a>.
+</div>
+<div id="ref-olss79-maximum" class="csl-entry" role="listitem">
+Olsson, Ulf. 1979. <span>‘Maximum Likelihood Estimation of the Polychoric Correlation Coefficient’</span>. <em>Psychometrika</em> 44 (4): 443–60. <a href="https://doi.org/10.1007/bf02296207">https://doi.org/10.1007/bf02296207</a>.
+</div>
+<div id="ref-shih92-evaluating" class="csl-entry" role="listitem">
+Shih, Weichung Joseph, and Wei-Min Huang. 1992. <span>‘Evaluating Correlation with Proper Bounds’</span>. <em>Biometrics</em> 48 (4): 1207–13. <a href="https://doi.org/10.2307/2532712">https://doi.org/10.2307/2532712</a>.
+</div>
+<div id="ref-shoj25-maximal" class="csl-entry" role="listitem">
+Shojima, Kojiro. 2025. <span>‘Maximal <span>Pearson</span>’s Correlation Coefficient Between <span>Likert</span> Items from the Viewpoint of <span>Hitchcock</span>’s Transportation Problem’</span>. <em>Behaviormetrika</em> 52 (2): 505–28. <a href="https://doi.org/10.1007/s41237-024-00235-4">https://doi.org/10.1007/s41237-024-00235-4</a>.
+</div>
+<div id="ref-spea04-proof" class="csl-entry" role="listitem">
+Spearman, Charles. 1904. <span>‘The Proof and Measurement of Association Between Two Things’</span>. <em>The American Journal of Psychology</em> 15 (1): 72–101. <a href="https://doi.org/10.2307/1412159">https://doi.org/10.2307/1412159</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

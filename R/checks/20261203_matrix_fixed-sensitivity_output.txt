@@ -1,0 +1,305 @@
+10 fixed-margin mixed 5/7 items, alternating strong skews, n=1000.
+Block loadings .90/.32 in both populations. Block dependence 1 versus .65.
+399 two-factor calibration draws; 400 independent test draws per truth.
+Positive = usable matrix (minimum eigenvalue >= .02, numerical tolerance 1e-7) and second root above cutoff.
+All percentages use all draws unless labelled conditional. No positive on an unusable input.
+Costs are off-diagonal RMS distances to the sample sign-specific matrix; nearest uses equal weights.
+After minimum repair, also examine additional mixing fractions .01, .025, .05, .10, .20, .40 towards I or raw.
+FA check: ML common-factor fit from three deterministic starts, two factors supplied on usable inputs; regular = converged, all uniquenesses > .00501.
+Least mean split distortion among grid candidates meeting fitted calibration coverage: raw 
+
+raw
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.1050                0.0973                0.1117 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.1030              100.0000               94.5000 
+two_cosine_on_regular 
+               0.0779 
+      train_regular_coverage_pct                       fit_cutoff 
+                         92.9825                           1.0441 
+fit_gate_test_false_positive_pct    fit_gate_test_sensitivity_pct 
+                          4.2500                          92.0000 
+                 score_cutoff         train_sensitivity_pct 
+                       1.0639                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       1.2500                       92.0000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      98.7500                       87.2500 
+
+split
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000               99.7500              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0000                0.0000                0.0000 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0000              100.0000               19.7500 
+two_cosine_on_regular 
+               0.9159 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 17.04%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0944                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.0000                       19.7500 
+
+split_identity
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0000                0.0000                0.0011 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0000              100.0000               19.7500 
+two_cosine_on_regular 
+               0.9159 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 17.04%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0944                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       19.7500 
+
+split_raw_target
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0000                0.0000                0.0004 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0000              100.0000               19.7500 
+two_cosine_on_regular 
+               0.9159 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 17.04%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0944                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       19.7500 
+
+split_nearest
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0000                0.0000                0.0003 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0000              100.0000               19.7500 
+two_cosine_on_regular 
+               0.9159 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 17.04%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0944                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       19.7500 
+
+nearest_then_I_0.01
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0042                0.0039                0.0045 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0042              100.0000               21.2500 
+two_cosine_on_regular 
+               0.9187 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 19.55%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0934                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       21.2500 
+
+nearest_then_I_0.025
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0106                0.0098                0.0113 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0104              100.0000               22.5000 
+two_cosine_on_regular 
+               0.9188 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 19.30%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0920                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       22.5000 
+
+nearest_then_I_0.05
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0212                0.0197                0.0226 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0208              100.0000               26.5000 
+two_cosine_on_regular 
+               0.9237 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 22.81%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0897                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       26.5000 
+
+nearest_then_I_0.1
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0424                0.0394                0.0452 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0416              100.0000               37.0000 
+two_cosine_on_regular 
+               0.9215 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 34.59%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0849                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       36.7500 
+
+nearest_then_I_0.2
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0847                0.0787                0.0905 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0832              100.0000               45.5000 
+two_cosine_on_regular 
+               0.9258 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 45.36%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0755                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       44.7500 
+
+nearest_then_I_0.4
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.1694                0.1574                0.1810 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.1665              100.0000               67.2500 
+two_cosine_on_regular 
+               0.9252 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 66.92%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0566                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       65.0000 
+
+nearest_then_raw_0.01
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0011                0.0010                0.0013 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0010              100.0000               20.7500 
+two_cosine_on_regular 
+               0.9169 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 18.30%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0941                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       20.7500 
+
+nearest_then_raw_0.025
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0026                0.0024                0.0029 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0026              100.0000               23.5000 
+two_cosine_on_regular 
+               0.9141 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 20.80%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0936                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       23.5000 
+
+nearest_then_raw_0.05
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0053                0.0049                0.0057 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0052              100.0000               27.5000 
+two_cosine_on_regular 
+               0.9068 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 24.81%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0928                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       27.2500 
+
+nearest_then_raw_0.1
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0105                0.0097                0.0112 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0103              100.0000               37.0000 
+two_cosine_on_regular 
+               0.9012 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 36.34%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0910                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       36.7500 
+
+nearest_then_raw_0.2
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0210                0.0195                0.0223 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0206              100.0000               60.7500 
+two_cosine_on_regular 
+               0.8624 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 55.89%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0872                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.7500                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.2500                       55.5000 
+
+nearest_then_raw_0.4
+     train_usable_pct        one_usable_pct        two_usable_pct 
+             100.0000              100.0000              100.0000 
+             one_cost              two_cost          one_max_cost 
+               0.0420                0.0389                0.0447 
+         two_max_cost     two_converged_pct   two_regular_fit_pct 
+               0.0412              100.0000               94.0000 
+two_cosine_on_regular 
+               0.4214 
+Fitted-solution target unattainable on calibration data: regular two-factor fits 89.72%.
+                 score_cutoff         train_sensitivity_pct 
+                       1.0816                       89.9749 
+   heldout_false_positive_pct       heldout_sensitivity_pct 
+                       0.5000                       90.5000 
+         one_exact_usable_pct two_exact_and_regular_fit_pct 
+                      99.5000                       85.5000 
+
+Loading recovery on the same two-factor test surveys.
+Both fits regular: 76/400. Median worst-direction cosine on these surveys: raw 0.0802, split 0.9162.
+Median absolute overlap of the worst fitted direction with the skew contrast outside the true loading space on those same surveys: raw 0.7441, split 0.0664.
